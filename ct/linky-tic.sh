@@ -58,41 +58,12 @@ function update_script() {
   exit
 }
 
-if command -v pveversion >/dev/null 2>&1; then
-  # Le ZLinky est lu dans Zigbee2MQTT ; Home Assistant est facultatif (capteur, statistiques Énergie, notifications)
-  if [[ -z "${var_z2m_host:-}" ]]; then
-    read -rp "Broker MQTT de Zigbee2MQTT (ex. 192.168.1.9, vide : lecture par Home Assistant) : " var_z2m_host
-  fi
-  if [[ -n "${var_z2m_host:-}" ]]; then
-    [[ -n "${var_z2m_port:-}" ]] || read -rp "Port du broker [1883] : " var_z2m_port
-    [[ -n "${var_z2m_topic:-}" ]] || read -rp "Topic du ZLinky [zigbee2mqtt/Lixee] : " var_z2m_topic
-    [[ -n "${var_z2m_user:-}" ]] || read -rp "Utilisateur du broker (vide : aucun) : " var_z2m_user
-    if [[ -n "${var_z2m_user:-}" && -z "${var_z2m_password:-}" ]]; then
-      read -rsp "Mot de passe du broker : " var_z2m_password
-      echo
-    fi
-    echo "Home Assistant est facultatif : laissez l'adresse vide pour ne pas le relier."
-  fi
-  if [[ -z "${var_ha_url:-}" ]]; then
-    read -rp "Adresse de Home Assistant (ex. http://192.168.1.10:8123) : " var_ha_url
-  fi
-  if [[ -n "${var_ha_url:-}" && -z "${var_ha_token:-}" ]]; then
-    read -rsp "Jeton d'accès longue durée de Home Assistant : " var_ha_token
-    echo
-  fi
-  if [[ -z "${var_z2m_host:-}" && -z "${var_ha_url:-}" ]]; then
-    echo "Indiquez au moins le broker de Zigbee2MQTT ou l'adresse de Home Assistant : Linky TIC n'aurait aucune donnée." >&2
-    exit 1
-  fi
-  export var_z2m_host var_z2m_port var_z2m_topic var_z2m_user var_z2m_password var_ha_url var_ha_token
-fi
-
 start
 build_container
 description
 
 msg_ok "Completed Successfully!\n"
 echo -e "${CREATING}${GN}${APP} setup has been successfully initialized!${CL}"
-echo -e "${INFO}${YW}Settings: /data/options.json (Zigbee2MQTT broker and topic, options) and /opt/linky-tic/.env (Home Assistant URL and token); restart after editing: systemctl restart linky-tic${CL}"
+echo -e "${INFO}${YW}Open the URL below: the Configuration tab asks where to read the ZLinky (Zigbee2MQTT or Home Assistant)${CL}"
 echo -e "${INFO}${YW}Access it using the following URL:${CL}"
 echo -e "${GATEWAY}${BGN}http://${IP}:8099${CL}"

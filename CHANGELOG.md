@@ -1,5 +1,9 @@
 # Journal des modifications
 
+## 0.1.0-beta3
+
+- **Installation sans aucune question.** La source du ZLinky (Zigbee2MQTT : broker, topic, identifiants ; ou Home Assistant) et Home Assistant (facultatif) se règlent ensuite dans l'onglet **Configuration** de l'interface, ouvert d'office tant que rien n'est réglé, avec des boutons pour tester le broker et Home Assistant (Linky TIC 0.7.0 ou plus).
+
 ## 0.1.0-beta2
 
 - **Le ZLinky est lu directement dans Zigbee2MQTT** : le script demande le broker MQTT, son port, le topic du ZLinky (`zigbee2mqtt/Lixee` par défaut) et ses identifiants, et règle Linky TIC sur la source `mqtt` (Linky TIC 0.6.0 ou plus).

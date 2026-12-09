@@ -28,7 +28,7 @@
 
 # Linky TIC — Script d'installation Proxmox (LXC)
 
-[![Version du script](https://img.shields.io/badge/script-0.1.0--beta2-orange.svg)](CHANGELOG.md)
+[![Version du script](https://img.shields.io/badge/script-0.1.0--beta3-orange.svg)](CHANGELOG.md)
 [![Licence](https://img.shields.io/github/license/Marlboro62/linky-tic-proxmox)](LICENSE)
 [![Démo en ligne](https://img.shields.io/badge/d%C3%A9mo-en%20ligne-4ade80.svg)](https://marlboro62.github.io/linky-tic-addon/demo/)
 
@@ -48,25 +48,19 @@ Dans le **shell de l'hôte Proxmox** (pas dans un conteneur) :
 bash -c "$(curl -fsSL https://raw.githubusercontent.com/Marlboro62/linky-tic-proxmox/main/ct/linky-tic.sh)"
 ```
 
-Le script demande :
-1. **le broker MQTT de Zigbee2MQTT**, celui où votre ZLinky publie (par exemple `192.168.1.9`), son port, le **topic** du ZLinky (`zigbee2mqtt/Lixee` par défaut) et, s'il en faut, l'utilisateur et le mot de passe du broker. Linky TIC lit alors le compteur **directement dans Zigbee2MQTT** ;
-2. **facultatif**, l'adresse de **Home Assistant** et un **jeton d'accès longue durée** (profil › Sécurité › Jetons d'accès longue durée › Créer un jeton, compte administrateur). Ils servent au capteur de la carte content-card-linky, aux **statistiques Énergie** par couleur et aux **notifications**. Laissez l'adresse vide pour ne pas relier Home Assistant.
+L'installation ne pose **aucune question**. Il crée un conteneur **Debian 13** non privilégié (1 cœur, 1 Go de RAM, 4 Go de disque), puis y installe PostgreSQL 17, Python 3.12 (uv), la **dernière version publiée de Linky TIC** et son service. Le moteur est celui des [community-scripts](https://community-scripts.org/) : vous retrouvez le choix *Default* / *Advanced* (identifiant, stockage, réseau…).
 
-Sans broker, Linky TIC lit les entités du ZLinky dans Home Assistant : l'adresse et le jeton sont alors obligatoires.
+À la fin, ouvrez **`http://<IP du conteneur>:8099`** : l'onglet **⚙️ Configuration** s'ouvre et demande :
+1. **où lire le ZLinky** : **Zigbee2MQTT** (le broker où il publie, par exemple `192.168.1.9`, son port, le topic `zigbee2mqtt/Lixee` et, s'il en faut, l'utilisateur et le mot de passe), ou les **entités de Home Assistant** ;
+2. **Home Assistant, facultatif** avec Zigbee2MQTT : son adresse et un **jeton d'accès longue durée** (profil › Sécurité › Jetons d'accès longue durée). Ils servent au capteur de la carte content-card-linky, aux statistiques Énergie par couleur et aux notifications.
 
-Il crée un conteneur **Debian 13** non privilégié (1 cœur, 1 Go de RAM, 4 Go de disque), puis y installe PostgreSQL 17, Python 3.12 (uv), la **dernière version publiée de Linky TIC** et son service. Le moteur est celui des [community-scripts](https://community-scripts.org/) : vous retrouvez le choix *Default* / *Advanced* (identifiant, stockage, réseau…).
-
-À la fin, l'interface est sur **`http://<IP du conteneur>:8099`**.
+Les boutons **Tester le broker** (attend un message du ZLinky) et **Tester Home Assistant** vérifient les réglages ; **Enregistrer et redémarrer** les applique. L'onglet reste disponible pour les modifier ensuite.
 
 > ⚠️ L'interface n'a **pas de mot de passe** (dans Home Assistant OS, c'est Home Assistant qui protège le panneau) : gardez le conteneur sur votre réseau local.
 
 ## Configuration
 
-| Fichier (dans le conteneur) | Contenu |
-|---|---|
-| `/data/options.json` | **Source du ZLinky** : `source` (`mqtt` ou `ha`), broker de Zigbee2MQTT (`zlinky_mqtt_hote`, `_port`, `_utilisateur`, `_mot_de_passe`, `_tls`) et topic (`zlinky_mqtt_topic`) |
-| `/opt/linky-tic/.env` | Home Assistant, facultatif : adresse (`HA_REST`, `HA_WS`) et jeton (`HA_TOKEN`) ; base PostgreSQL |
-| `/data/options.json` (suite) | Options de Linky TIC, avec les mêmes noms que dans l'add-on : entités du ZLinky (`entite_*`, par défaut `sensor.lixee_…` de Zigbee2MQTT), `nb_jours`, `rte_tempo`, `signaux`, `rte_ecowatt_cle`… |
+La source du ZLinky et Home Assistant se règlent dans l'onglet **Configuration** de l'interface. Les autres options de Linky TIC (entités en source Home Assistant, `nb_jours`, `rte_tempo`, `signaux`, `rte_ecowatt_cle`…) sont dans **`/data/options.json`**, avec les mêmes noms que dans l'add-on.
 
 Après une modification :
 
@@ -84,7 +78,7 @@ Le reste se règle dans l'interface, comme dans l'add-on : offre et prix, mensua
 |---|---|---|
 | Interface | Panneau de la barre latérale (ingress), protégé par Home Assistant | `http://<IP>:8099`, sans mot de passe (réseau local). Pour l'avoir dans Home Assistant : **Paramètres › Tableaux de bord › Ajouter › Page web** |
 | Lecture du ZLinky | Entités de Home Assistant (ou Zigbee2MQTT avec `source: mqtt`) | **Zigbee2MQTT**, directement (ou entités de Home Assistant) |
-| Connexion à Home Assistant | Automatique (Supervisor) | Facultative : adresse et jeton longue durée |
+| Connexion à Home Assistant | Automatique (Supervisor) | Facultative : adresse et jeton longue durée, saisis dans l'onglet Configuration |
 | Broker MQTT | Mosquitto de Home Assistant, identifiants automatiques | Saisi dans la carte MQTT (hôte, port, identifiants) |
 | Sauvegardes | Sauvegardes de Home Assistant, à chaud | Sauvegardes Proxmox du conteneur (vzdump), plus l'export et l'envoi WebDAV de l'onglet État |
 | Redémarrage en cas de panne | Watchdog du Supervisor | Service systemd (`Restart=always`) |
