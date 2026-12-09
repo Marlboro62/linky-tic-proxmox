@@ -1,6 +1,6 @@
 {
   "name": "Linky TIC",
-  "slug": "linky-tic",
+  "slug": "linkytic",
   "categories": [
     16
   ],
@@ -20,7 +20,7 @@
   "install_methods": [
     {
       "type": "default",
-      "script": "ct/linky-tic.sh",
+      "script": "ct/linkytic.sh",
       "config_path": "/data/options.json",
       "resources": {
         "cpu": 1,

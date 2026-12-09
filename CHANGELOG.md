@@ -1,5 +1,9 @@
 # Journal des modifications
 
+## 0.1.0-beta4
+
+- **Corrigé** : l'installation échouait avec « install/linkytic-install.sh is not in … ». Le moteur des community-scripts dérive le nom des fichiers de celui de l'application (« Linky TIC » → `linkytic`) : les scripts s'appellent maintenant `ct/linkytic.sh`, `install/linkytic-install.sh` et `json/linkytic.json`. Nouvelle commande d'installation dans le README.
+
 ## 0.1.0-beta3
 
 - **Installation sans aucune question.** La source du ZLinky (Zigbee2MQTT : broker, topic, identifiants ; ou Home Assistant) et Home Assistant (facultatif) se règlent ensuite dans l'onglet **Configuration** de l'interface, ouvert d'office tant que rien n'est réglé, avec des boutons pour tester le broker et Home Assistant (Linky TIC 0.7.0 ou plus).

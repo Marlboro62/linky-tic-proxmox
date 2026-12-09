@@ -28,7 +28,7 @@
 
 # Linky TIC — Script d'installation Proxmox (LXC)
 
-[![Version du script](https://img.shields.io/badge/script-0.1.0--beta3-orange.svg)](CHANGELOG.md)
+[![Version du script](https://img.shields.io/badge/script-0.1.0--beta4-orange.svg)](CHANGELOG.md)
 [![Licence](https://img.shields.io/github/license/Marlboro62/linky-tic-proxmox)](LICENSE)
 [![Démo en ligne](https://img.shields.io/badge/d%C3%A9mo-en%20ligne-4ade80.svg)](https://marlboro62.github.io/linky-tic-addon/demo/)
 
@@ -45,7 +45,7 @@ Linky TIC suit votre consommation Tempo **à partir de la seule TIC du Linky** (
 Dans le **shell de l'hôte Proxmox** (pas dans un conteneur) :
 
 ```bash
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/Marlboro62/linky-tic-proxmox/main/ct/linky-tic.sh)"
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/Marlboro62/linky-tic-proxmox/main/ct/linkytic.sh)"
 ```
 
 L'installation ne pose **aucune question**. Il crée un conteneur **Debian 13** non privilégié (1 cœur, 1 Go de RAM, 4 Go de disque), puis y installe PostgreSQL 17, Python 3.12 (uv), la **dernière version publiée de Linky TIC** et son service. Le moteur est celui des [community-scripts](https://community-scripts.org/) : vous retrouvez le choix *Default* / *Advanced* (identifiant, stockage, réseau…).
@@ -105,9 +105,9 @@ journalctl -u linky-tic -f            # journal en direct
 
 ## Fonctionnement
 
-- [`ct/linky-tic.sh`](ct/linky-tic.sh) : script de l'hôte Proxmox (création du conteneur, mise à jour).
-- [`install/linky-tic-install.sh`](install/linky-tic-install.sh) : installation dans le conteneur (PostgreSQL 17, base, Python 3.12, Linky TIC, réglages, service systemd).
-- [`json/linky-tic.json`](json/linky-tic.json) : fiche du script au format community-scripts.
+- [`ct/linkytic.sh`](ct/linkytic.sh) : script de l'hôte Proxmox (création du conteneur, mise à jour).
+- [`install/linkytic-install.sh`](install/linkytic-install.sh) : installation dans le conteneur (PostgreSQL 17, base, Python 3.12, Linky TIC, réglages, service systemd).
+- [`json/linkytic.json`](json/linkytic.json) : fiche du script au format community-scripts.
 - L'application est téléchargée depuis les **releases** du dépôt [linky-tic-addon](https://github.com/Marlboro62/linky-tic-addon) (le code Python, pas l'add-on) : ce dépôt-ci ne contient que les scripts.
 
 ---
