@@ -1,5 +1,11 @@
 # Journal des modifications
 
+## 0.1.0-beta2
+
+- **Le ZLinky est lu directement dans Zigbee2MQTT** : le script demande le broker MQTT, son port, le topic du ZLinky (`zigbee2mqtt/Lixee` par défaut) et ses identifiants, et règle Linky TIC sur la source `mqtt` (Linky TIC 0.6.0 ou plus).
+- **Home Assistant devient facultatif** : adresse et jeton servent au capteur, aux statistiques Énergie et aux notifications ; sans eux, les entités arrivent par l'export MQTT avec découverte.
+- Sans broker ni Home Assistant, l'installation s'arrête avec un message (Linky TIC n'aurait aucune donnée).
+
 ## 0.1.0-beta1
 
 Première version du script d'installation Proxmox (LXC) de Linky TIC, sur le modèle de myelectricaldata-proxmox :

@@ -32,10 +32,10 @@ msg_ok "Installed Linky TIC"
 msg_info "Configuring Linky TIC"
 HA_URL="${var_ha_url%/}"
 cat <<EOF >/opt/linky-tic/.env
-# Linky TIC : connexion à Home Assistant et base (systemctl restart linky-tic après modification)
+# Linky TIC : Home Assistant (facultatif) et base (systemctl restart linky-tic après modification)
 HA_REST=${HA_URL}/api
 HA_WS=${HA_URL/#http/ws}/api/websocket
-HA_TOKEN=${var_ha_token}
+HA_TOKEN=${var_ha_token:-}
 DATABASE_URL=postgresql://${PG_DB_USER}:${PG_DB_PASS}@127.0.0.1:5432/${PG_DB_NAME}
 PG_BIN=/usr/lib/postgresql/17/bin
 PORT_WEB=8099
@@ -45,6 +45,7 @@ EOF
 chmod 600 /opt/linky-tic/.env
 # Données de l'application (options, catalogue des offres, sauvegardes) : /data, comme dans l'add-on
 mkdir -p /data/sauvegardes
+if [[ -n "${var_z2m_host:-}" ]]; then SOURCE=mqtt; else SOURCE=ha; fi
 if [[ ! -f /data/options.json ]]; then
   cat <<'EOF' >/data/options.json
 {
@@ -76,6 +77,13 @@ if [[ ! -f /data/options.json ]]; then
   "debug": false
 }
 EOF
+  # Source du ZLinky : Zigbee2MQTT (broker saisi à l'installation) ou Home Assistant
+  jq --arg s "$SOURCE" --arg h "${var_z2m_host:-}" --argjson p "${var_z2m_port:-1883}" \
+    --arg t "${var_z2m_topic:-zigbee2mqtt/Lixee}" --arg u "${var_z2m_user:-}" --arg m "${var_z2m_password:-}" \
+    '. + {source: $s, zlinky_mqtt_hote: $h, zlinky_mqtt_port: $p, zlinky_mqtt_topic: $t,
+          zlinky_mqtt_utilisateur: $u, zlinky_mqtt_mot_de_passe: $m, zlinky_mqtt_tls: false}' \
+    /data/options.json >/data/options.json.new && mv /data/options.json.new /data/options.json
+  chmod 600 /data/options.json
 fi
 msg_ok "Configured Linky TIC"
 

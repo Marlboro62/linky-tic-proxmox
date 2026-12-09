@@ -37,7 +37,7 @@
   },
   "notes": [
     {
-      "text": "Home Assistant URL and long-lived token: /opt/linky-tic/.env; ZLinky entities: /data/options.json; then run: systemctl restart linky-tic",
+      "text": "The ZLinky is read from Zigbee2MQTT (broker and topic in /data/options.json). Home Assistant is optional: /opt/linky-tic/.env (URL and long-lived token) for the consumption sensor, Energy statistics and notifications. Then run: systemctl restart linky-tic",
       "type": "info"
     },
     {
@@ -45,23 +45,54 @@
       "type": "warning"
     },
     {
-      "text": "MQTT export: uncheck « Broker de Home Assistant » and enter your broker (no Supervisor in an LXC).",
+      "text": "Home Assistant entities: enable the MQTT export with discovery in the Exports tab (uncheck « Broker de Home Assistant » and enter your broker).",
       "type": "info"
     }
   ],
   "app_vars": [
     {
-      "name": "var_ha_url",
-      "label": "Home Assistant URL",
+      "name": "var_z2m_host",
+      "label": "Zigbee2MQTT MQTT broker (empty: read through Home Assistant)",
       "type": "text",
-      "required": true
+      "required": false
+    },
+    {
+      "name": "var_z2m_port",
+      "label": "MQTT broker port",
+      "type": "text",
+      "required": false
+    },
+    {
+      "name": "var_z2m_topic",
+      "label": "ZLinky topic (zigbee2mqtt/Lixee)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "name": "var_z2m_user",
+      "label": "MQTT broker user",
+      "type": "text",
+      "required": false
+    },
+    {
+      "name": "var_z2m_password",
+      "label": "MQTT broker password",
+      "type": "password",
+      "secret": true,
+      "required": false
+    },
+    {
+      "name": "var_ha_url",
+      "label": "Home Assistant URL (optional with Zigbee2MQTT)",
+      "type": "text",
+      "required": false
     },
     {
       "name": "var_ha_token",
       "label": "Home Assistant long-lived access token",
       "type": "password",
       "secret": true,
-      "required": true
+      "required": false
     }
   ]
 }
