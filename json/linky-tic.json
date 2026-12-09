@@ -1,0 +1,67 @@
+{
+  "name": "Linky TIC",
+  "slug": "linky-tic",
+  "categories": [
+    16
+  ],
+  "date_created": "2026-12-09",
+  "type": "ct",
+  "updateable": true,
+  "privileged": false,
+  "interface_port": 8099,
+  "documentation": "https://github.com/Marlboro62/linky-tic-addon#readme",
+  "website": "https://marlboro62.github.io/linky-tic-addon/demo/",
+  "repository": "https://github.com/Marlboro62/linky-tic-addon",
+  "platforms": [
+    "pve"
+  ],
+  "logo": null,
+  "description": "Tempo consumption, off-peak/peak hours, costs, monthly payments and grid signals from the Linky TIC (LiXee ZLinky), for Home Assistant.",
+  "install_methods": [
+    {
+      "type": "default",
+      "script": "ct/linky-tic.sh",
+      "config_path": "/opt/linky-tic/.env",
+      "resources": {
+        "cpu": 1,
+        "ram": 1024,
+        "hdd": 4,
+        "os": "Debian",
+        "version": "13"
+      }
+    }
+  ],
+  "default_credentials": {
+    "username": null,
+    "password": null
+  },
+  "notes": [
+    {
+      "text": "Home Assistant URL and long-lived token: /opt/linky-tic/.env; ZLinky entities: /data/options.json; then run: systemctl restart linky-tic",
+      "type": "info"
+    },
+    {
+      "text": "The web UI (port 8099) has no password: keep it on your local network.",
+      "type": "warning"
+    },
+    {
+      "text": "MQTT export: uncheck « Broker de Home Assistant » and enter your broker (no Supervisor in an LXC).",
+      "type": "info"
+    }
+  ],
+  "app_vars": [
+    {
+      "name": "var_ha_url",
+      "label": "Home Assistant URL",
+      "type": "text",
+      "required": true
+    },
+    {
+      "name": "var_ha_token",
+      "label": "Home Assistant long-lived access token",
+      "type": "password",
+      "secret": true,
+      "required": true
+    }
+  ]
+}
