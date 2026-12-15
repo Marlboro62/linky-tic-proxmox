@@ -116,4 +116,4 @@ journalctl -u linky-tic -f            # journal en direct
 
 Les retours sont les bienvenus dans les [issues](https://github.com/Marlboro62/linky-tic-proxmox/issues). Si le script vous rend service, un [café](https://www.buymeacoffee.com/Marlboro62) ou un [Ko-fi](https://ko-fi.com/M4M2QL45X) fait toujours plaisir.
 
-Licence : conditions d'utilisation décrites dans [LICENSE](LICENSE) (versions publiées avant le 12/12/2026 : MIT). Projet non officiel, sans lien avec Proxmox, Enedis, RTE, EDF ou LiXee.
+Licence : [GNU AGPL-3.0](LICENSE) (versions publiées avant le 12/12/2026 : MIT). Projet non officiel, sans lien avec Proxmox, Enedis, RTE, EDF ou LiXee.
