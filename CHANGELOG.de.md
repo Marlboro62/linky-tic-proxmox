@@ -1,0 +1,25 @@
+# Änderungsprotokoll
+
+🇫🇷 [Français](CHANGELOG.md) · 🇬🇧 [English](CHANGELOG.en.md) · 🇩🇪 **Deutsch** · 🇪🇸 [Español](CHANGELOG.es.md) · 🇷🇺 [Русский](CHANGELOG.ru.md) · 🇸🇦 [العربية](CHANGELOG.ar.md)
+
+## 0.1.0-beta4
+
+- **Behoben**: Die Installation schlug mit „install/linkytic-install.sh is not in …“ fehl. Die community-scripts-Engine leitet die Dateinamen vom Namen der Anwendung ab („Linky TIC“ → `linkytic`): die Skripte heißen jetzt `ct/linkytic.sh`, `install/linkytic-install.sh` und `json/linkytic.json`. Neuer Installationsbefehl im README.
+
+## 0.1.0-beta3
+
+- **Installation ganz ohne Rückfragen.** Die ZLinky-Quelle (Zigbee2MQTT: Broker, Topic, Zugangsdaten; oder Home Assistant) und Home Assistant (optional) werden danach im Reiter **Configuration** der Oberfläche eingestellt, der automatisch geöffnet wird, solange nichts eingestellt ist, mit Schaltflächen zum Testen von Broker und Home Assistant (Linky TIC 0.7.0 oder neuer).
+
+## 0.1.0-beta2
+
+- **Der ZLinky wird direkt aus Zigbee2MQTT gelesen**: Das Skript fragt nach MQTT-Broker, Port, ZLinky-Topic (standardmäßig `zigbee2mqtt/Lixee`) und Zugangsdaten und stellt Linky TIC auf die Quelle `mqtt` (Linky TIC 0.6.0 oder neuer).
+- **Home Assistant wird optional**: Adresse und Token dienen Sensor, Energie-Statistiken und Benachrichtigungen; ohne sie kommen die Entitäten über den MQTT-Export mit Discovery.
+- Ohne Broker und ohne Home Assistant bricht die Installation mit einer Meldung ab (Linky TIC hätte keine Daten).
+
+## 0.1.0-beta1
+
+Erste Version des Proxmox-(LXC-)Installationsskripts für Linky TIC, nach dem Vorbild von myelectricaldata-proxmox:
+- unprivilegierter **Debian-13**-Container (1 Kern, 1 GB RAM, 4 GB Festplatte), Engine der [community-scripts](https://community-scripts.org/);
+- PostgreSQL 17, Python 3.12 (uv) und die **neueste Version** von [Linky TIC](https://github.com/Marlboro62/linky-tic-addon), systemd-Dienst `linky-tic`;
+- Einstellungen: Adresse von Home Assistant und langlebiges Token (`/opt/linky-tic/.env`), Optionen von Linky TIC (`/data/options.json`);
+- Befehl `update`: neue Linky-TIC-Version, Einstellungen und Datenbank bleiben erhalten; Version und verfügbares Update im Anmeldebanner.

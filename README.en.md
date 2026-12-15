@@ -1,5 +1,5 @@
 <p align="center">
-  🇫🇷 <a href="README.md">Français</a> · 🇬🇧 <strong>English</strong> · 🇩🇪 <a href="README.de.md">Deutsch</a> · 🇪🇸 <a href="README.es.md">Español</a> · 🇷🇺 <a href="README.ru.md">Русский</a>
+  🇫🇷 <a href="README.md">Français</a> · 🇬🇧 <strong>English</strong> · 🇩🇪 <a href="README.de.md">Deutsch</a> · 🇪🇸 <a href="README.es.md">Español</a> · 🇷🇺 <a href="README.ru.md">Русский</a> · 🇸🇦 <a href="README.ar.md">العربية</a>
 </p>
 
 <p>
@@ -32,7 +32,7 @@
 
 # Linky TIC — Proxmox (LXC) install script
 
-[![Script version](https://img.shields.io/badge/script-0.1.0--beta4-orange.svg)](CHANGELOG.md)
+[![Script version](https://img.shields.io/badge/script-0.1.0--beta4-orange.svg)](CHANGELOG.en.md)
 [![License](https://img.shields.io/badge/license-personal%20use-lightgrey.svg)](LICENSE)
 [![Live demo](https://img.shields.io/badge/demo-online-4ade80.svg)](https://marlboro62.github.io/linky-tic-addon/demo/)
 
