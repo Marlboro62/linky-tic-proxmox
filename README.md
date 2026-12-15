@@ -29,7 +29,7 @@
 # Linky TIC — Script d'installation Proxmox (LXC)
 
 [![Version du script](https://img.shields.io/badge/script-0.1.0--beta4-orange.svg)](CHANGELOG.md)
-[![Licence](https://img.shields.io/github/license/Marlboro62/linky-tic-proxmox)](LICENSE)
+[![Licence](https://img.shields.io/badge/licence-usage%20personnel-lightgrey.svg)](LICENSE)
 [![Démo en ligne](https://img.shields.io/badge/d%C3%A9mo-en%20ligne-4ade80.svg)](https://marlboro62.github.io/linky-tic-addon/demo/)
 
 Installe **[Linky TIC](https://github.com/Marlboro62/linky-tic-addon)** dans un conteneur LXC Proxmox, en **une seule commande**, sans Docker : pour Home Assistant **Container** ou **Core**, ou pour garder Linky TIC hors de Home Assistant OS.
@@ -116,4 +116,4 @@ journalctl -u linky-tic -f            # journal en direct
 
 Les retours sont les bienvenus dans les [issues](https://github.com/Marlboro62/linky-tic-proxmox/issues). Si le script vous rend service, un [café](https://www.buymeacoffee.com/Marlboro62) ou un [Ko-fi](https://ko-fi.com/M4M2QL45X) fait toujours plaisir.
 
-Licence : [GNU AGPL-3.0](LICENSE) (versions publiées avant le 12/12/2026 : MIT). Projet non officiel, sans lien avec Proxmox, Enedis, RTE, EDF ou LiXee.
+Licence : propriétaire, tous droits réservés. Usage personnel et non commercial autorisé ; toute autre utilisation (modification, redistribution, reprise du code, usage commercial) demande l'accord écrit de l'auteur. Détails et historique dans [LICENSE](LICENSE). Projet non officiel, sans lien avec Proxmox, Enedis, RTE, EDF ou LiXee.
