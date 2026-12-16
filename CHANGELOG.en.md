@@ -2,6 +2,10 @@
 
 🇫🇷 [Français](CHANGELOG.md) · 🇬🇧 **English** · 🇩🇪 [Deutsch](CHANGELOG.de.md) · 🇪🇸 [Español](CHANGELOG.es.md) · 🇷🇺 [Русский](CHANGELOG.ru.md) · 🇸🇦 [العربية](CHANGELOG.ar.md)
 
+## 0.1.0-beta5
+
+- **Container DNS set in its Proxmox configuration**: your router (the gateway, if it answers DNS), then `1.1.1.1`. Without it the container took the host's DNS at every start: if that one did not answer from the container, no name resolved any more after a reboot, even when the install had worked. `var_ns="…"` picks another DNS, `var_ns=""` keeps the host's. For a container already installed: see "Troubleshooting" in the README.
+
 ## 0.1.0-beta4
 
 - **Fixed**: installation failed with "install/linkytic-install.sh is not in …". The community-scripts engine derives file names from the application name ("Linky TIC" → `linkytic`): the scripts are now called `ct/linkytic.sh`, `install/linkytic-install.sh` and `json/linkytic.json`. New install command in the README.

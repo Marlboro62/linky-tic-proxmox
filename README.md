@@ -100,6 +100,19 @@ update
 
 La bannière de connexion indique la version installée et si une nouvelle release de Linky TIC est disponible. La base, `/opt/linky-tic/.env` et `/data` sont gardés.
 
+## Dépannage : plus aucun nom ne se résout
+
+Symptôme : `update` affiche « cannot resolve api.github.com » ou « Could not resolve host ». Le conteneur n'a plus de DNS : sans réglage, il reprend celui de l'hôte Proxmox à chaque démarrage, et celui-ci peut ne pas répondre depuis le conteneur.
+
+Depuis la version 0.1.0-beta5, le script fixe le DNS dans la configuration du conteneur : votre box (la passerelle, si elle répond en DNS), puis `1.1.1.1`. Pour un conteneur installé avant, dans le **shell de l'hôte Proxmox** :
+
+```bash
+pct set ID --nameserver "192.168.1.1 1.1.1.1"   # ID = numéro du conteneur, 192.168.1.1 = votre box
+pct reboot ID
+```
+
+Ou dans l'interface Proxmox : conteneur › **DNS** › **Serveur DNS**. Pour choisir vous-même le DNS à l'installation : `var_ns="…"` devant la commande ; `var_ns=""` garde celui de l'hôte.
+
 ## Commandes utiles
 
 ```bash

@@ -102,6 +102,19 @@ update
 
 Das Anmeldebanner zeigt die installierte Version und ob eine neue Linky-TIC-Version verfügbar ist. Datenbank, `/opt/linky-tic/.env` und `/data` bleiben erhalten.
 
+## Fehlerbehebung: Kein Name wird mehr aufgelöst
+
+Symptom: `update` zeigt „cannot resolve api.github.com“ oder „Could not resolve host“. Der Container hat kein DNS mehr: Ohne Einstellung übernimmt er bei jedem Start das DNS des Proxmox-Hosts, das aus dem Container eventuell nicht antwortet.
+
+Seit Version 0.1.0-beta5 legt das Skript das DNS in der Container-Konfiguration fest: Ihr Router (das Gateway, wenn es DNS beantwortet), dann `1.1.1.1`. Für einen vorher installierten Container in der **Shell des Proxmox-Hosts**:
+
+```bash
+pct set ID --nameserver "192.168.1.1 1.1.1.1"   # ID = Container-Nummer, 192.168.1.1 = Ihr Router
+pct reboot ID
+```
+
+Oder in der Proxmox-Oberfläche: Container › **DNS** › **DNS-Server**. Um das DNS bei der Installation selbst zu wählen: `var_ns="…"` vor dem Befehl; `var_ns=""` behält das des Hosts.
+
 ## Nützliche Befehle
 
 ```bash

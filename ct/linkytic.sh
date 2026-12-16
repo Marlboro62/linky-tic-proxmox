@@ -18,6 +18,21 @@ var_version="${var_version:-13}"
 var_unprivileged="${var_unprivileged:-1}"
 #var_arm64="${var_arm64:-no}" # unset = ask the user; set yes/no only when verified
 
+# DNS of the container, written in its Proxmox configuration: Proxmox rewrites /etc/resolv.conf at every start.
+# Without it the container inherits the host's DNS; if that one does not answer from the container (127.0.0.1, a
+# local resolver that is down…), no name resolves any more after a reboot, even when the install worked.
+# Default: the router (default gateway, if it answers on port 53), then 1.1.1.1. var_ns="…" overrides it;
+# var_ns="" keeps the host's DNS. Only on the Proxmox host: `update` inside the container leaves it alone.
+if [[ -z "${var_ns+x}" ]] && command -v pct >/dev/null 2>&1; then
+  _lt_gw="$(ip -4 route show default 2>/dev/null | awk 'NR == 1 {print $3}')"
+  if [[ -n "$_lt_gw" ]] && timeout 2 bash -c ">/dev/tcp/${_lt_gw}/53" 2>/dev/null; then
+    var_ns="${_lt_gw} 1.1.1.1"
+  else
+    var_ns="1.1.1.1 9.9.9.9"
+  fi
+  unset _lt_gw
+fi
+
 header_info "$APP"
 variables
 color
