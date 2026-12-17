@@ -32,7 +32,7 @@
 
 # Linky TIC — Script d'installation Proxmox (LXC)
 
-[![Version du script](https://img.shields.io/badge/script-0.1.0--beta4-orange.svg)](CHANGELOG.md)
+[![Version du script](https://img.shields.io/badge/script-0.1.0-brightgreen.svg)](CHANGELOG.md)
 [![Licence](https://img.shields.io/badge/licence-usage%20personnel-lightgrey.svg)](LICENSE)
 [![Démo en ligne](https://img.shields.io/badge/d%C3%A9mo-en%20ligne-4ade80.svg)](https://marlboro62.github.io/linky-tic-addon/demo/)
 
@@ -106,7 +106,7 @@ La bannière de connexion indique la version installée et si une nouvelle relea
 
 Symptôme : `update` affiche « cannot resolve api.github.com » ou « Could not resolve host ». Le conteneur n'a plus de DNS : sans réglage, il reprend celui de l'hôte Proxmox à chaque démarrage, et celui-ci peut ne pas répondre depuis le conteneur.
 
-Depuis la version 0.1.0-beta5, le script fixe le DNS dans la configuration du conteneur : le premier serveur qui résout vraiment `github.com` parmi le DNS de l'hôte (un AdGuard ou un Pi-hole local reste utilisé) puis votre box, avec `1.1.1.1` en secours. Pour un conteneur installé avant, dans le **shell de l'hôte Proxmox** :
+Depuis la version 0.1.0, le script fixe le DNS dans la configuration du conteneur : le premier serveur qui résout vraiment `github.com` parmi le DNS de l'hôte (un AdGuard ou un Pi-hole local reste utilisé) puis votre box, avec `1.1.1.1` en secours. Pour un conteneur installé avant, dans le **shell de l'hôte Proxmox** :
 
 ```bash
 pct set ID --nameserver "192.168.1.1 1.1.1.1"   # ID = numéro du conteneur, 192.168.1.1 = votre box

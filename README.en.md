@@ -32,7 +32,7 @@
 
 # Linky TIC — Proxmox (LXC) install script
 
-[![Script version](https://img.shields.io/badge/script-0.1.0--beta4-orange.svg)](CHANGELOG.en.md)
+[![Script version](https://img.shields.io/badge/script-0.1.0-brightgreen.svg)](CHANGELOG.en.md)
 [![License](https://img.shields.io/badge/license-personal%20use-lightgrey.svg)](LICENSE)
 [![Live demo](https://img.shields.io/badge/demo-online-4ade80.svg)](https://marlboro62.github.io/linky-tic-addon/demo/)
 
@@ -108,7 +108,7 @@ The login banner shows the installed version and whether a new Linky TIC release
 
 Symptom: `update` shows "cannot resolve api.github.com" or "Could not resolve host". The container has no DNS any more: without a setting it takes the Proxmox host's DNS at every start, and that one may not answer from the container.
 
-Since version 0.1.0-beta5 the script sets the DNS in the container's configuration: the first server that actually resolves `github.com` among the host's DNS (a local AdGuard or Pi-hole stays in use) then your router, with `1.1.1.1` as a fallback. For a container installed before, in the **Proxmox host shell**:
+Since version 0.1.0 the script sets the DNS in the container's configuration: the first server that actually resolves `github.com` among the host's DNS (a local AdGuard or Pi-hole stays in use) then your router, with `1.1.1.1` as a fallback. For a container installed before, in the **Proxmox host shell**:
 
 ```bash
 pct set ID --nameserver "192.168.1.1 1.1.1.1"   # ID = container number, 192.168.1.1 = your router

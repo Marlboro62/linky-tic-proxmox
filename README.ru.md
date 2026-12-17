@@ -32,7 +32,7 @@
 
 # Linky TIC — скрипт установки для Proxmox (LXC)
 
-[![Версия скрипта](https://img.shields.io/badge/%D1%81%D0%BA%D1%80%D0%B8%D0%BF%D1%82-0.1.0--beta4-orange.svg)](CHANGELOG.ru.md)
+[![Версия скрипта](https://img.shields.io/badge/%D1%81%D0%BA%D1%80%D0%B8%D0%BF%D1%82-0.1.0-brightgreen.svg)](CHANGELOG.ru.md)
 [![Лицензия](https://img.shields.io/badge/%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F-%D0%BB%D0%B8%D1%87%D0%BD%D0%BE%D0%B5%20%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5-lightgrey.svg)](LICENSE)
 [![Онлайн-демо](https://img.shields.io/badge/%D0%B4%D0%B5%D0%BC%D0%BE-%D0%BE%D0%BD%D0%BB%D0%B0%D0%B9%D0%BD-4ade80.svg)](https://marlboro62.github.io/linky-tic-addon/demo/)
 
@@ -108,7 +108,7 @@ update
 
 Симптом: `update` показывает «cannot resolve api.github.com» или «Could not resolve host». У контейнера больше нет DNS: без настройки он при каждом запуске берёт DNS хоста Proxmox, а тот может не отвечать из контейнера.
 
-Начиная с версии 0.1.0-beta5 скрипт задаёт DNS в конфигурации контейнера: первый сервер, который действительно разрешает `github.com`, среди DNS хоста (локальный AdGuard или Pi-hole продолжает использоваться), затем ваш роутер, с `1.1.1.1` в качестве резерва. Для контейнера, установленного раньше, в **оболочке хоста Proxmox**:
+Начиная с версии 0.1.0 скрипт задаёт DNS в конфигурации контейнера: первый сервер, который действительно разрешает `github.com`, среди DNS хоста (локальный AdGuard или Pi-hole продолжает использоваться), затем ваш роутер, с `1.1.1.1` в качестве резерва. Для контейнера, установленного раньше, в **оболочке хоста Proxmox**:
 
 ```bash
 pct set ID --nameserver "192.168.1.1 1.1.1.1"   # ID = номер контейнера, 192.168.1.1 = ваш роутер

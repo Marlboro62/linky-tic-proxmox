@@ -2,7 +2,7 @@
 
 🇫🇷 **Français** · 🇬🇧 [English](CHANGELOG.en.md) · 🇩🇪 [Deutsch](CHANGELOG.de.md) · 🇪🇸 [Español](CHANGELOG.es.md) · 🇷🇺 [Русский](CHANGELOG.ru.md) · 🇸🇦 [العربية](CHANGELOG.ar.md)
 
-## 0.1.0-beta5
+## 0.1.0
 
 - **DNS du conteneur fixé dans sa configuration Proxmox** : le premier serveur qui résout vraiment `github.com` parmi le DNS de l'hôte (un AdGuard ou un Pi-hole local reste utilisé) puis votre box, avec `1.1.1.1` en secours. Sans ce réglage, le conteneur reprenait le DNS de l'hôte à chaque démarrage : si celui-ci ne répondait pas depuis le conteneur, plus aucun nom ne se résolvait après un redémarrage, même quand l'installation avait marché. `var_ns="…"` choisit un autre DNS, `var_ns=""` garde celui de l'hôte. Pour un conteneur déjà installé : voir « Dépannage » dans le README.
 - **Messages dans la langue de Proxmox** : français, anglais, allemand, espagnol, russe ou arabe, d'après la langue de l'interface Proxmox, sinon celle du shell, sinon le clavier ; anglais par défaut, `LINKY_TIC_LANG=…` pour l'imposer. Le message de connexion du conteneur et la commande `update` gardent la langue choisie à l'installation. Les messages du moteur community-scripts restent en anglais.

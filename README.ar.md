@@ -36,7 +36,7 @@
 
 # Linky TIC — سكربت التثبيت على Proxmox (LXC)
 
-[![إصدار السكربت](https://img.shields.io/badge/%D8%A7%D9%84%D8%B3%D9%83%D8%B1%D8%A8%D8%AA-0.1.0--beta4-orange.svg)](CHANGELOG.ar.md)
+[![إصدار السكربت](https://img.shields.io/badge/%D8%A7%D9%84%D8%B3%D9%83%D8%B1%D8%A8%D8%AA-0.1.0-brightgreen.svg)](CHANGELOG.ar.md)
 [![الترخيص](https://img.shields.io/badge/%D8%A7%D9%84%D8%AA%D8%B1%D8%AE%D9%8A%D8%B5-%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85%20%D8%B4%D8%AE%D8%B5%D9%8A-lightgrey.svg)](LICENSE)
 [![عرض تجريبي](https://img.shields.io/badge/%D8%B9%D8%B1%D8%B6-%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A-4ade80.svg)](https://marlboro62.github.io/linky-tic-addon/demo/)
 
@@ -126,7 +126,7 @@ update
 
 العَرَض: يعرض `update` الرسالة «cannot resolve api.github.com» أو «Could not resolve host». لم يعد للحاوية DNS: من دون إعداد، تأخذ DNS مضيف Proxmox عند كل تشغيل، وقد لا يستجيب من داخل الحاوية.
 
-منذ الإصدار 0.1.0-beta5 يثبّت السكربت DNS في إعدادات الحاوية: أول خادم يحلّ `github.com` فعلًا من بين DNS المضيف (يبقى AdGuard أو Pi-hole المحلي مستخدمًا) ثم الراوتر، مع `1.1.1.1` احتياطًا. لحاوية مثبّتة قبل ذلك، في **صدفة مضيف Proxmox**:
+منذ الإصدار 0.1.0 يثبّت السكربت DNS في إعدادات الحاوية: أول خادم يحلّ `github.com` فعلًا من بين DNS المضيف (يبقى AdGuard أو Pi-hole المحلي مستخدمًا) ثم الراوتر، مع `1.1.1.1` احتياطًا. لحاوية مثبّتة قبل ذلك، في **صدفة مضيف Proxmox**:
 
 </div>
 

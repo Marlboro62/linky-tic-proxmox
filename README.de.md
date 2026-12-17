@@ -32,7 +32,7 @@
 
 # Linky TIC — Installationsskript für Proxmox (LXC)
 
-[![Skriptversion](https://img.shields.io/badge/Skript-0.1.0--beta4-orange.svg)](CHANGELOG.de.md)
+[![Skriptversion](https://img.shields.io/badge/Skript-0.1.0-brightgreen.svg)](CHANGELOG.de.md)
 [![Lizenz](https://img.shields.io/badge/Lizenz-private%20Nutzung-lightgrey.svg)](LICENSE)
 [![Online-Demo](https://img.shields.io/badge/Demo-online-4ade80.svg)](https://marlboro62.github.io/linky-tic-addon/demo/)
 
@@ -108,7 +108,7 @@ Das Anmeldebanner zeigt die installierte Version und ob eine neue Linky-TIC-Vers
 
 Symptom: `update` zeigt „cannot resolve api.github.com“ oder „Could not resolve host“. Der Container hat kein DNS mehr: Ohne Einstellung übernimmt er bei jedem Start das DNS des Proxmox-Hosts, das aus dem Container eventuell nicht antwortet.
 
-Seit Version 0.1.0-beta5 legt das Skript das DNS in der Container-Konfiguration fest: der erste Server, der `github.com` tatsächlich auflöst, unter dem DNS des Hosts (ein lokales AdGuard oder Pi-hole bleibt in Gebrauch) und dann Ihrem Router, mit `1.1.1.1` als Reserve. Für einen vorher installierten Container in der **Shell des Proxmox-Hosts**:
+Seit Version 0.1.0 legt das Skript das DNS in der Container-Konfiguration fest: der erste Server, der `github.com` tatsächlich auflöst, unter dem DNS des Hosts (ein lokales AdGuard oder Pi-hole bleibt in Gebrauch) und dann Ihrem Router, mit `1.1.1.1` als Reserve. Für einen vorher installierten Container in der **Shell des Proxmox-Hosts**:
 
 ```bash
 pct set ID --nameserver "192.168.1.1 1.1.1.1"   # ID = Container-Nummer, 192.168.1.1 = Ihr Router
