@@ -103,6 +103,12 @@ function update_script() {
     exit
   fi
 
+  # Message de connexion : repris du script d'installation, pour que les conteneurs existants suivent ses évolutions
+  _lt_ban=$(curl -fsSL --max-time 10 https://raw.githubusercontent.com/Marlboro62/linky-tic-proxmox/main/install/linkytic-install.sh 2>/dev/null |
+    sed -n "/^cat <<'EOF' >\/etc\/profile.d\/99-linky-tic.sh$/,/^EOF$/p" | sed '1d;$d')
+  if [[ "$_lt_ban" == *"Linky TIC"* ]]; then printf '%s\n' "$_lt_ban" >/etc/profile.d/99-linky-tic.sh; fi
+  unset _lt_ban
+
   if check_for_gh_release "linky-tic" "Marlboro62/linky-tic-addon"; then
     msg_info "$(_lt_t "Stopping Linky TIC" "Arrêt de Linky TIC" "Linky TIC wird gestoppt" "Deteniendo Linky TIC" "Остановка Linky TIC" "إيقاف Linky TIC")"
     systemctl stop linky-tic

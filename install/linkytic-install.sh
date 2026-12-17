@@ -113,25 +113,27 @@ msg_ok "$(_lt_t "Created Linky TIC Service" "Service Linky TIC créé" "Linky-TI
 msg_info "$(_lt_t "Adding Version Info to Login Banner" "Ajout de la version au message de connexion" "Versionsinfo wird zur Anmeldemeldung hinzugefügt" "Añadiendo la versión al mensaje de inicio de sesión" "Добавление версии в приветствие при входе" "إضافة معلومات الإصدار إلى رسالة تسجيل الدخول")"
 cat <<'EOF' >/etc/profile.d/99-linky-tic.sh
 if [[ -f /root/.linky-tic ]]; then
+  # Même présentation que les lignes OS, Hostname et IP Address du moteur : 2 espaces, emoji, 2 espaces, libellé jaune, valeur verte
+  _lt_y='\033[33m' _lt_g='\033[1;92m' _lt_c='\033[m'
   case "$(cat /root/.linky-tic-lang 2>/dev/null)" in
-  fr) _lt_m=("Mise à jour disponible :" "tapez :" "Linky TIC est à jour" "Réglages : onglet Configuration de l'interface") ;;
-  de) _lt_m=("Update verfügbar:" "eingeben:" "Linky TIC ist aktuell" "Einstellungen: Tab Configuration der Oberfläche") ;;
-  es) _lt_m=("Actualización disponible:" "escribe:" "Linky TIC está actualizado" "Ajustes: pestaña Configuration de la interfaz") ;;
-  ru) _lt_m=("Доступно обновление:" "введите:" "Linky TIC: последняя версия" "Настройки: вкладка Configuration интерфейса") ;;
-  ar) _lt_m=("يتوفر تحديث:" "اكتب:" "Linky TIC محدَّث" "الإعدادات: تبويب Configuration في الواجهة") ;;
-  *) _lt_m=("Update available:" "type:" "Linky TIC is up to date" "Settings: Configuration tab of the interface") ;;
+  fr) _lt_m=("Mise à jour disponible :" "tapez :" "Linky TIC est à jour" "Réglages :" "onglet Configuration de l'interface") ;;
+  de) _lt_m=("Update verfügbar:" "eingeben:" "Linky TIC ist aktuell" "Einstellungen:" "Tab Configuration der Oberfläche") ;;
+  es) _lt_m=("Actualización disponible:" "escribe:" "Linky TIC está actualizado" "Ajustes:" "pestaña Configuration de la interfaz") ;;
+  ru) _lt_m=("Доступно обновление:" "введите:" "Linky TIC: последняя версия" "Настройки:" "вкладка Configuration интерфейса") ;;
+  ar) _lt_m=("يتوفر تحديث:" "اكتب:" "Linky TIC محدَّث" "الإعدادات:" "تبويب Configuration في الواجهة") ;;
+  *) _lt_m=("Update available:" "type:" "Linky TIC is up to date" "Settings:" "Configuration tab of the interface") ;;
   esac
   _lt_cur=$(cat /root/.linky-tic)
   _lt_new=$(curl -fsSL --max-time 3 https://api.github.com/repos/Marlboro62/linky-tic-addon/releases/latest 2>/dev/null | grep -m1 '"tag_name"' | cut -d'"' -f4)
-  echo -e "    ⚡ Linky TIC : ${_lt_cur#v}"
+  echo -e "  ⚡  ${_lt_y}Linky TIC: ${_lt_g}${_lt_cur#v}${_lt_c}"
   if [[ -n "$_lt_new" && "${_lt_new#v}" != "${_lt_cur#v}" ]]; then
-    echo -e "    ⬆️  ${_lt_m[0]} ${_lt_new#v} (${_lt_m[1]} update)"
+    echo -e "  ⬆️  ${_lt_y}${_lt_m[0]} ${_lt_g}${_lt_new#v} ${_lt_y}(${_lt_m[1]} ${_lt_g}update${_lt_y})${_lt_c}"
   else
-    echo -e "    ✅ ${_lt_m[2]}"
+    echo -e "  ✅  ${_lt_g}${_lt_m[2]}${_lt_c}"
   fi
-  echo -e "    🔧 ${_lt_m[3]} (http://$(hostname -I | awk '{print $1}'):8099)"
+  echo -e "  🔧  ${_lt_y}${_lt_m[3]} ${_lt_g}${_lt_m[4]} (http://$(hostname -I | awk '{print $1}'):8099)${_lt_c}"
   echo
-  unset _lt_cur _lt_new _lt_m
+  unset _lt_cur _lt_new _lt_m _lt_y _lt_g _lt_c
 fi
 EOF
 msg_ok "$(_lt_t "Added Version Info to Login Banner" "Version ajoutée au message de connexion" "Versionsinfo zur Anmeldemeldung hinzugefügt" "Versión añadida al mensaje de inicio de sesión" "Версия добавлена в приветствие при входе" "تمت إضافة معلومات الإصدار إلى رسالة تسجيل الدخول")"
