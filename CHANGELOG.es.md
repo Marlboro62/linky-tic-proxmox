@@ -4,7 +4,7 @@
 
 ## 0.1.0-beta5
 
-- **DNS del contenedor fijado en su configuración de Proxmox**: tu router (la puerta de enlace, si responde como DNS) y luego `1.1.1.1`. Sin este ajuste, el contenedor tomaba el DNS del host en cada arranque: si no respondía desde el contenedor, tras un reinicio ya no se resolvía ningún nombre, aunque la instalación hubiera funcionado. `var_ns="…"` elige otro DNS, `var_ns=""` conserva el del host. Para un contenedor ya instalado: ver «Solución de problemas» en el README.
+- **DNS del contenedor fijado en su configuración de Proxmox**: el primer servidor que resuelve de verdad `github.com` entre el DNS del host (un AdGuard o Pi-hole local se sigue usando) y luego tu router, con `1.1.1.1` de respaldo. Sin este ajuste, el contenedor tomaba el DNS del host en cada arranque: si no respondía desde el contenedor, tras un reinicio ya no se resolvía ningún nombre, aunque la instalación hubiera funcionado. `var_ns="…"` elige otro DNS, `var_ns=""` conserva el del host. Para un contenedor ya instalado: ver «Solución de problemas» en el README.
 
 ## 0.1.0-beta4
 

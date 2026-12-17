@@ -106,7 +106,7 @@ El mensaje de inicio de sesión indica la versión instalada y si hay una nueva 
 
 Síntoma: `update` muestra «cannot resolve api.github.com» o «Could not resolve host». El contenedor ya no tiene DNS: sin ajuste, toma el del host Proxmox en cada arranque, y este puede no responder desde el contenedor.
 
-Desde la versión 0.1.0-beta5 el script fija el DNS en la configuración del contenedor: tu router (la puerta de enlace, si responde como DNS) y luego `1.1.1.1`. Para un contenedor instalado antes, en el **shell del host Proxmox**:
+Desde la versión 0.1.0-beta5 el script fija el DNS en la configuración del contenedor: el primer servidor que resuelve de verdad `github.com` entre el DNS del host (un AdGuard o Pi-hole local se sigue usando) y luego tu router, con `1.1.1.1` de respaldo. Para un contenedor instalado antes, en el **shell del host Proxmox**:
 
 ```bash
 pct set ID --nameserver "192.168.1.1 1.1.1.1"   # ID = número del contenedor, 192.168.1.1 = tu router

@@ -4,7 +4,7 @@
 
 ## 0.1.0-beta5
 
-- **Container DNS set in its Proxmox configuration**: your router (the gateway, if it answers DNS), then `1.1.1.1`. Without it the container took the host's DNS at every start: if that one did not answer from the container, no name resolved any more after a reboot, even when the install had worked. `var_ns="…"` picks another DNS, `var_ns=""` keeps the host's. For a container already installed: see "Troubleshooting" in the README.
+- **Container DNS set in its Proxmox configuration**: the first server that actually resolves `github.com` among the host's DNS (a local AdGuard or Pi-hole stays in use) then your router, with `1.1.1.1` as a fallback. Without it the container took the host's DNS at every start: if that one did not answer from the container, no name resolved any more after a reboot, even when the install had worked. `var_ns="…"` picks another DNS, `var_ns=""` keeps the host's. For a container already installed: see "Troubleshooting" in the README.
 
 ## 0.1.0-beta4
 

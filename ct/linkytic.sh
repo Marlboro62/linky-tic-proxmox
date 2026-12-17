@@ -20,18 +20,32 @@ var_unprivileged="${var_unprivileged:-1}"
 
 # DNS of the container, written in its Proxmox configuration: Proxmox rewrites /etc/resolv.conf at every start.
 # Without it the container inherits the host's DNS; if that one does not answer from the container (127.0.0.1, a
-# local resolver that is down…), no name resolves any more after a reboot, even when the install worked.
-# Default: the router (default gateway, if it answers on port 53), then 1.1.1.1. var_ns="…" overrides it;
-# var_ns="" keeps the host's DNS. Only on the Proxmox host: `update` inside the container leaves it alone.
+# local resolver that is down or not started yet…), no name resolves any more after a reboot, even when the install
+# worked. Each candidate is asked for github.com (UDP, then TCP) and kept only if it returns an address: first the host's
+# own DNS servers (a local AdGuard or Pi-hole stays in use), then the router (default gateway). The first one that
+# works comes first, 1.1.1.1 second as a fallback; when none works: 1.1.1.1 and 9.9.9.9.
+# var_ns="…" overrides it; var_ns="" keeps the host's DNS. Only on the Proxmox host: `update` inside the container
+# leaves it alone.
+_lt_dns_ok() {
+  local q='\x4c\x54\x01\x00\x00\x01\x00\x00\x00\x00\x00\x00\x06github\x03com\x00\x00\x01\x00\x01'
+  # UDP first, then TCP (2-byte length prefix); answer kept if RCODE = 0 and ANCOUNT > 0.
+  timeout 3 bash -c 'exec 3<>"/dev/udp/$1/53" && printf "$2" >&3 && set -- $(head -c 8 <&3 | od -An -tu1) &&
+    [[ $# -eq 8 && $(($4 & 15)) -eq 0 && $(($7 * 256 + $8)) -gt 0 ]]' _ "$1" "$q" 2>/dev/null ||
+    timeout 3 bash -c 'exec 3<>"/dev/tcp/$1/53" && printf "\x00\x1c$2" >&3 && set -- $(head -c 10 <&3 | od -An -tu1) &&
+    [[ $# -eq 10 && $(($6 & 15)) -eq 0 && $(($9 * 256 + ${10})) -gt 0 ]]' _ "$1" "$q" 2>/dev/null
+}
 if [[ -z "${var_ns+x}" ]] && command -v pct >/dev/null 2>&1; then
-  _lt_gw="$(ip -4 route show default 2>/dev/null | awk 'NR == 1 {print $3}')"
-  if [[ -n "$_lt_gw" ]] && timeout 2 bash -c ">/dev/tcp/${_lt_gw}/53" 2>/dev/null; then
-    var_ns="${_lt_gw} 1.1.1.1"
-  else
-    var_ns="1.1.1.1 9.9.9.9"
-  fi
-  unset _lt_gw
+  var_ns="1.1.1.1 9.9.9.9"
+  for _lt_ns in $(awk '$1 == "nameserver" && $2 ~ /^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$/ && $2 !~ /^127\./ {print $2}' /etc/resolv.conf 2>/dev/null) \
+    $(ip -4 route show default 2>/dev/null | awk 'NR == 1 {print $3}'); do
+    if [[ "$_lt_ns" != "1.1.1.1" ]] && _lt_dns_ok "$_lt_ns"; then
+      var_ns="${_lt_ns} 1.1.1.1"
+      break
+    fi
+  done
+  unset _lt_ns
 fi
+unset -f _lt_dns_ok
 
 header_info "$APP"
 variables

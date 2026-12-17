@@ -4,7 +4,7 @@
 
 ## 0.1.0-beta5
 
-- **DNS des Containers in seiner Proxmox-Konfiguration festgelegt**: Ihr Router (das Gateway, wenn es DNS beantwortet), dann `1.1.1.1`. Ohne diese Einstellung übernahm der Container bei jedem Start das DNS des Hosts: Antwortete es aus dem Container nicht, wurde nach einem Neustart kein Name mehr aufgelöst, selbst wenn die Installation funktioniert hatte. `var_ns="…"` wählt ein anderes DNS, `var_ns=""` behält das des Hosts. Für einen bereits installierten Container: siehe „Fehlerbehebung“ im README.
+- **DNS des Containers in seiner Proxmox-Konfiguration festgelegt**: der erste Server, der `github.com` tatsächlich auflöst, unter dem DNS des Hosts (ein lokales AdGuard oder Pi-hole bleibt in Gebrauch) und dann Ihrem Router, mit `1.1.1.1` als Reserve. Ohne diese Einstellung übernahm der Container bei jedem Start das DNS des Hosts: Antwortete es aus dem Container nicht, wurde nach einem Neustart kein Name mehr aufgelöst, selbst wenn die Installation funktioniert hatte. `var_ns="…"` wählt ein anderes DNS, `var_ns=""` behält das des Hosts. Für einen bereits installierten Container: siehe „Fehlerbehebung“ im README.
 
 ## 0.1.0-beta4
 
