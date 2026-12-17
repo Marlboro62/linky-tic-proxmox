@@ -9,6 +9,21 @@ source "$_cs_boot" 2>/dev/null || source <(curl -fsSL "${COMMUNITY_SCRIPTS_CORE_
 # Source: https://github.com/Marlboro62/linky-tic-addon
 
 APP="Linky TIC"
+# ASCII title: the engine looks for it in its own repository (headers/ct/linkytic), where it does not exist yet, and
+# curl printed two « 404 » lines before the screen was cleared. Writing it into the engine's cache first avoids the
+# download and shows a real title instead of the generic « Community Scripts » one.
+_lt_hdr="$(declare -f community_scripts_dir >/dev/null 2>&1 && community_scripts_dir || echo /usr/local/community-scripts)/headers/ct/linkytic"
+if [[ ! -s "$_lt_hdr" ]] && mkdir -p "${_lt_hdr%/*}" 2>/dev/null; then
+  cat <<'EOF' >"$_lt_hdr" 2>/dev/null || rm -f "$_lt_hdr"
+    __    _       __            ________________
+   / /   (_)___  / /____  __   /_  __/  _/ ____/
+  / /   / / __ \/ //_/ / / /    / /  / // /
+ / /___/ / / / / ,< / /_/ /    / / _/ // /___
+/_____/_/_/ /_/_/|_|\__, /    /_/ /___/\____/
+                   /____/
+EOF
+fi
+unset _lt_hdr
 var_tags="${var_tags:-energy;linky;tempo;home-automation}"
 var_cpu="${var_cpu:-1}"
 var_ram="${var_ram:-1024}"
