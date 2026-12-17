@@ -48,6 +48,10 @@ Linky TIC sigue tu consumo Tempo **a partir únicamente de la TIC del Linky** (L
 
 ## Instalación
 
+El tutorial animado de abajo muestra toda la instalación, del shell de Proxmox a los primeros datos (1 min, textos en francés):
+
+![Tutoriel : installation de Linky TIC sur Proxmox](docs/tuto-installation.gif)
+
 En el **shell del host Proxmox** (no dentro de un contenedor):
 
 ```bash

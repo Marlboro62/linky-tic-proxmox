@@ -48,6 +48,10 @@ Linky TIC tracks your Tempo consumption **from the Linky meter's TIC alone** (Li
 
 ## Installation
 
+The animated tutorial below shows the whole install, from the Proxmox shell to the first data (1 min, captions in French):
+
+![Tutoriel : installation de Linky TIC sur Proxmox](docs/tuto-installation.gif)
+
 In the **Proxmox host shell** (not inside a container):
 
 ```bash

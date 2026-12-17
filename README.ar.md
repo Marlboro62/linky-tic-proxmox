@@ -54,6 +54,10 @@
 
 ## التثبيت
 
+يعرض الدليل المتحرك أدناه التثبيت كاملًا، من صدفة Proxmox حتى أولى البيانات (دقيقة واحدة، التعليقات بالفرنسية):
+
+![Tutoriel : installation de Linky TIC sur Proxmox](docs/tuto-installation.gif)
+
 في **صدفة (shell) مضيف Proxmox** (وليس داخل حاوية):
 
 </div>

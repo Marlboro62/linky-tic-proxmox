@@ -48,6 +48,10 @@ Linky TIC erfasst deinen Tempo-Verbrauch **allein über die TIC des Linky** (LiX
 
 ## Installation
 
+Das animierte Tutorial unten zeigt die gesamte Installation, von der Proxmox-Shell bis zu den ersten Daten (1 Min., Beschriftung auf Französisch):
+
+![Tutoriel : installation de Linky TIC sur Proxmox](docs/tuto-installation.gif)
+
 In der **Shell des Proxmox-Hosts** (nicht in einem Container):
 
 ```bash
