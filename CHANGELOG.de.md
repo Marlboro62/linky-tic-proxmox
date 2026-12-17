@@ -5,6 +5,7 @@
 ## 0.1.0-beta5
 
 - **DNS des Containers in seiner Proxmox-Konfiguration festgelegt**: der erste Server, der `github.com` tatsächlich auflöst, unter dem DNS des Hosts (ein lokales AdGuard oder Pi-hole bleibt in Gebrauch) und dann Ihrem Router, mit `1.1.1.1` als Reserve. Ohne diese Einstellung übernahm der Container bei jedem Start das DNS des Hosts: Antwortete es aus dem Container nicht, wurde nach einem Neustart kein Name mehr aufgelöst, selbst wenn die Installation funktioniert hatte. `var_ns="…"` wählt ein anderes DNS, `var_ns=""` behält das des Hosts. Für einen bereits installierten Container: siehe „Fehlerbehebung“ im README.
+- **Meldungen in der Sprache von Proxmox**: Französisch, Englisch, Deutsch, Spanisch, Russisch oder Arabisch, nach der Sprache der Proxmox-Oberfläche, sonst der Shell, sonst der Tastatur; standardmäßig Englisch, `LINKY_TIC_LANG=…` zum Erzwingen. Die Anmeldemeldung des Containers und der Befehl `update` behalten die bei der Installation gewählte Sprache. Die Meldungen der community-scripts-Engine bleiben auf Englisch.
 
 ## 0.1.0-beta4
 

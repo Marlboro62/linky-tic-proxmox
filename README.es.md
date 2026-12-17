@@ -64,6 +64,8 @@ Los botones **Tester le broker** (espera un mensaje del ZLinky) y **Tester Home 
 
 > ⚠️ La interfaz **no tiene contraseña** (en Home Assistant OS, es Home Assistant quien protege el panel): mantén el contenedor en tu red local.
 
+**Idioma de los mensajes**: el script habla francés, inglés, alemán, español, ruso o árabe según el idioma de la interfaz de Proxmox (Datacenter › Opciones › Idioma), si no el locale del shell, si no la distribución del teclado; inglés por defecto. Para forzarlo: `LINKY_TIC_LANG=es` delante del comando (`fr`, `en`, `de`, `es`, `ru`, `ar`). Los mensajes del motor community-scripts siguen en inglés.
+
 ## Configuración
 
 La fuente del ZLinky y Home Assistant se ajustan en la pestaña **Configuration** de la interfaz. Las demás opciones de Linky TIC (entidades con la fuente Home Assistant, `nb_jours`, `rte_tempo`, `signaux`, `rte_ecowatt_cle`…) están en **`/data/options.json`**, con los mismos nombres que en el complemento.

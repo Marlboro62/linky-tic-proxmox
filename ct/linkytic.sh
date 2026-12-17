@@ -47,6 +47,34 @@ if [[ -z "${var_ns+x}" ]] && command -v pct >/dev/null 2>&1; then
 fi
 unset -f _lt_dns_ok
 
+# Language of this script's own messages (the engine's stay in English): fr, en, de, es, ru or ar.
+# LINKY_TIC_LANG="…" overrides it; otherwise, in order: the language chosen at install (/root/.linky-tic-lang, inside
+# the container for `update`), the Proxmox web UI language (/etc/pve/datacenter.cfg), the shell locale when it is not
+# English, the Proxmox keyboard layout. English when nothing matches. Exported: the install script reads it.
+_lt_lang() {
+  local l n=0
+  for l in "${LINKY_TIC_LANG:-}" "$(cat /root/.linky-tic-lang 2>/dev/null)" \
+    "$(awk -F': *' '$1 == "language" {print $2}' /etc/pve/datacenter.cfg 2>/dev/null)" \
+    "${LC_ALL:-${LC_MESSAGES:-${LANG:-}}}" \
+    "$(awk -F': *' '$1 == "keyboard" {print $2}' /etc/pve/datacenter.cfg 2>/dev/null)"; do
+    n=$((n + 1))
+    case "${l,,}" in
+    fr* | de* | es* | ru* | ar*) l="${l,,}" && echo "${l:0:2}" && return ;;
+    en*) ((n <= 3)) && echo en && return ;; # an English locale or keyboard is often only the default
+    esac
+  done
+  echo en
+}
+LINKY_TIC_LANG="$(_lt_lang)"
+export LINKY_TIC_LANG
+unset -f _lt_lang
+case "$LINKY_TIC_LANG" in fr) _lt_i=1 ;; de) _lt_i=2 ;; es) _lt_i=3 ;; ru) _lt_i=4 ;; ar) _lt_i=5 ;; *) _lt_i=0 ;; esac
+# _lt_t "English" "Français" "Deutsch" "Español" "Русский" "العربية"
+_lt_t() {
+  local m=("$@")
+  printf '%s' "${m[_lt_i]:-$1}"
+}
+
 header_info "$APP"
 variables
 color
@@ -58,14 +86,14 @@ function update_script() {
   check_container_resources
 
   if [[ ! -d /opt/linky-tic ]]; then
-    msg_error "No ${APP} Installation Found!"
+    msg_error "$(_lt_t "No ${APP} Installation Found!" "Aucune installation de ${APP} trouvée !" "Keine ${APP}-Installation gefunden!" "¡No se encontró ninguna instalación de ${APP}!" "Установка ${APP} не найдена!" "لم يُعثر على أي تثبيت لـ ${APP}!")"
     exit
   fi
 
   if check_for_gh_release "linky-tic" "Marlboro62/linky-tic-addon"; then
-    msg_info "Stopping Linky TIC"
+    msg_info "$(_lt_t "Stopping Linky TIC" "Arrêt de Linky TIC" "Linky TIC wird gestoppt" "Deteniendo Linky TIC" "Остановка Linky TIC" "إيقاف Linky TIC")"
     systemctl stop linky-tic
-    msg_ok "Stopped Linky TIC"
+    msg_ok "$(_lt_t "Stopped Linky TIC" "Linky TIC arrêté" "Linky TIC gestoppt" "Linky TIC detenido" "Linky TIC остановлен" "تم إيقاف Linky TIC")"
 
     create_backup /opt/linky-tic/.env
 
@@ -73,16 +101,16 @@ function update_script() {
 
     restore_backup
 
-    msg_info "Updating Linky TIC"
+    msg_info "$(_lt_t "Updating Linky TIC" "Mise à jour de Linky TIC" "Linky TIC wird aktualisiert" "Actualizando Linky TIC" "Обновление Linky TIC" "تحديث Linky TIC")"
     cd /opt/linky-tic
     $STD uv venv --python 3.12 /opt/linky-tic/.venv
     $STD uv pip install --python /opt/linky-tic/.venv/bin/python /opt/linky-tic/linky_tic/app
-    msg_ok "Updated Linky TIC"
+    msg_ok "$(_lt_t "Updated Linky TIC" "Linky TIC mis à jour" "Linky TIC aktualisiert" "Linky TIC actualizado" "Linky TIC обновлён" "تم تحديث Linky TIC")"
 
-    msg_info "Starting Linky TIC"
+    msg_info "$(_lt_t "Starting Linky TIC" "Démarrage de Linky TIC" "Linky TIC wird gestartet" "Iniciando Linky TIC" "Запуск Linky TIC" "تشغيل Linky TIC")"
     systemctl start linky-tic
-    msg_ok "Started Linky TIC"
-    msg_ok "Updated successfully!"
+    msg_ok "$(_lt_t "Started Linky TIC" "Linky TIC démarré" "Linky TIC gestartet" "Linky TIC iniciado" "Linky TIC запущен" "تم تشغيل Linky TIC")"
+    msg_ok "$(_lt_t "Updated successfully!" "Mise à jour réussie !" "Erfolgreich aktualisiert!" "¡Actualización completada!" "Обновление успешно завершено!" "تم التحديث بنجاح!")"
   fi
   exit
 }
@@ -91,8 +119,8 @@ start
 build_container
 description
 
-msg_ok "Completed Successfully!\n"
-echo -e "${CREATING}${GN}${APP} setup has been successfully initialized!${CL}"
-echo -e "${INFO}${YW}Open the URL below: the Configuration tab asks where to read the ZLinky (Zigbee2MQTT or Home Assistant)${CL}"
-echo -e "${INFO}${YW}Access it using the following URL:${CL}"
+msg_ok "$(_lt_t "Completed Successfully!" "Terminé avec succès !" "Erfolgreich abgeschlossen!" "¡Completado con éxito!" "Успешно завершено!" "اكتمل بنجاح!")\n"
+echo -e "${CREATING}${GN}$(_lt_t "${APP} setup has been successfully initialized!" "L'installation de ${APP} a réussi !" "Die Einrichtung von ${APP} war erfolgreich!" "¡La instalación de ${APP} se ha completado!" "Установка ${APP} успешно выполнена!" "تمت تهيئة ${APP} بنجاح!")${CL}"
+echo -e "${INFO}${YW}$(_lt_t "Open the URL below: the Configuration tab asks where to read the ZLinky (Zigbee2MQTT or Home Assistant)" "Ouvrez l'adresse ci-dessous : l'onglet Configuration demande où lire le ZLinky (Zigbee2MQTT ou Home Assistant)" "Öffnen Sie die Adresse unten: Der Tab Configuration fragt, wo der ZLinky gelesen wird (Zigbee2MQTT oder Home Assistant)" "Abre la dirección de abajo: la pestaña Configuration pregunta dónde leer el ZLinky (Zigbee2MQTT o Home Assistant)" "Откройте адрес ниже: вкладка Configuration спросит, откуда читать ZLinky (Zigbee2MQTT или Home Assistant)" "افتح العنوان أدناه: يسأل تبويب Configuration من أين يُقرأ ZLinky (Zigbee2MQTT أو Home Assistant)")${CL}"
+echo -e "${INFO}${YW}$(_lt_t "Access it using the following URL:" "Accès par l'adresse suivante :" "Erreichbar unter folgender Adresse:" "Accede con la siguiente dirección:" "Доступ по следующему адресу:" "يمكن الوصول إليه عبر العنوان التالي:")${CL}"
 echo -e "${GATEWAY}${BGN}http://${IP}:8099${CL}"

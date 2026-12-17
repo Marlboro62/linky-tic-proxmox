@@ -13,9 +13,20 @@ setting_up_container
 network_check
 update_os
 
-msg_info "Installing Dependencies"
+# Language of this script's messages, chosen on the Proxmox host by ct/linkytic.sh (LINKY_TIC_LANG); kept in
+# /root/.linky-tic-lang for `update` and the login banner.
+case "${LINKY_TIC_LANG:-en}" in fr | en | de | es | ru | ar) LT_LANG="${LINKY_TIC_LANG:-en}" ;; *) LT_LANG=en ;; esac
+echo "$LT_LANG" >/root/.linky-tic-lang
+case "$LT_LANG" in fr) _lt_i=1 ;; de) _lt_i=2 ;; es) _lt_i=3 ;; ru) _lt_i=4 ;; ar) _lt_i=5 ;; *) _lt_i=0 ;; esac
+# _lt_t "English" "Français" "Deutsch" "Español" "Русский" "العربية"
+_lt_t() {
+  local m=("$@")
+  printf '%s' "${m[_lt_i]:-$1}"
+}
+
+msg_info "$(_lt_t "Installing Dependencies" "Installation des dépendances" "Abhängigkeiten werden installiert" "Instalando dependencias" "Установка зависимостей" "تثبيت الاعتماديات")"
 $STD apt install -y git
-msg_ok "Installed Dependencies"
+msg_ok "$(_lt_t "Installed Dependencies" "Dépendances installées" "Abhängigkeiten installiert" "Dependencias instaladas" "Зависимости установлены" "تم تثبيت الاعتماديات")"
 
 PG_VERSION="17" setup_postgresql
 PG_DB_NAME="linky_tic" PG_DB_USER="linky_tic" setup_postgresql_db
@@ -23,13 +34,13 @@ PYTHON_VERSION="3.12" setup_uv
 
 fetch_and_deploy_gh_release "linky-tic" "Marlboro62/linky-tic-addon" "tarball"
 
-msg_info "Installing Linky TIC"
+msg_info "$(_lt_t "Installing Linky TIC" "Installation de Linky TIC" "Linky TIC wird installiert" "Instalando Linky TIC" "Установка Linky TIC" "تثبيت Linky TIC")"
 cd /opt/linky-tic
 $STD uv venv --python 3.12 /opt/linky-tic/.venv
 $STD uv pip install --python /opt/linky-tic/.venv/bin/python /opt/linky-tic/linky_tic/app
-msg_ok "Installed Linky TIC"
+msg_ok "$(_lt_t "Installed Linky TIC" "Linky TIC installé" "Linky TIC installiert" "Linky TIC instalado" "Linky TIC установлен" "تم تثبيت Linky TIC")"
 
-msg_info "Configuring Linky TIC"
+msg_info "$(_lt_t "Configuring Linky TIC" "Configuration de Linky TIC" "Linky TIC wird konfiguriert" "Configurando Linky TIC" "Настройка Linky TIC" "إعداد Linky TIC")"
 cat <<EOF >/opt/linky-tic/.env
 # Linky TIC : base et environnement. La source du ZLinky et Home Assistant se règlent dans l'interface (onglet
 # Configuration) : ils sont enregistrés dans /data/options.json.
@@ -75,9 +86,9 @@ if [[ ! -f /data/options.json ]]; then
 EOF
   chmod 600 /data/options.json
 fi
-msg_ok "Configured Linky TIC"
+msg_ok "$(_lt_t "Configured Linky TIC" "Linky TIC configuré" "Linky TIC konfiguriert" "Linky TIC configurado" "Linky TIC настроен" "تم إعداد Linky TIC")"
 
-msg_info "Creating Linky TIC Service"
+msg_info "$(_lt_t "Creating Linky TIC Service" "Création du service Linky TIC" "Linky-TIC-Dienst wird erstellt" "Creando el servicio Linky TIC" "Создание службы Linky TIC" "إنشاء خدمة Linky TIC")"
 cat <<EOF >/etc/systemd/system/linky-tic.service
 [Unit]
 Description=Linky TIC (TIC du Linky, Tempo, coûts) pour Home Assistant
@@ -97,25 +108,33 @@ RestartSec=10
 WantedBy=multi-user.target
 EOF
 systemctl enable -q --now linky-tic
-msg_ok "Created Linky TIC Service"
+msg_ok "$(_lt_t "Created Linky TIC Service" "Service Linky TIC créé" "Linky-TIC-Dienst erstellt" "Servicio Linky TIC creado" "Служба Linky TIC создана" "تم إنشاء خدمة Linky TIC")"
 
-msg_info "Adding Version Info to Login Banner"
+msg_info "$(_lt_t "Adding Version Info to Login Banner" "Ajout de la version au message de connexion" "Versionsinfo wird zur Anmeldemeldung hinzugefügt" "Añadiendo la versión al mensaje de inicio de sesión" "Добавление версии в приветствие при входе" "إضافة معلومات الإصدار إلى رسالة تسجيل الدخول")"
 cat <<'EOF' >/etc/profile.d/99-linky-tic.sh
 if [[ -f /root/.linky-tic ]]; then
+  case "$(cat /root/.linky-tic-lang 2>/dev/null)" in
+  fr) _lt_m=("Mise à jour disponible :" "tapez :" "Linky TIC est à jour" "Réglages : onglet Configuration de l'interface") ;;
+  de) _lt_m=("Update verfügbar:" "eingeben:" "Linky TIC ist aktuell" "Einstellungen: Tab Configuration der Oberfläche") ;;
+  es) _lt_m=("Actualización disponible:" "escribe:" "Linky TIC está actualizado" "Ajustes: pestaña Configuration de la interfaz") ;;
+  ru) _lt_m=("Доступно обновление:" "введите:" "Linky TIC: последняя версия" "Настройки: вкладка Configuration интерфейса") ;;
+  ar) _lt_m=("يتوفر تحديث:" "اكتب:" "Linky TIC محدَّث" "الإعدادات: تبويب Configuration في الواجهة") ;;
+  *) _lt_m=("Update available:" "type:" "Linky TIC is up to date" "Settings: Configuration tab of the interface") ;;
+  esac
   _lt_cur=$(cat /root/.linky-tic)
   _lt_new=$(curl -fsSL --max-time 3 https://api.github.com/repos/Marlboro62/linky-tic-addon/releases/latest 2>/dev/null | grep -m1 '"tag_name"' | cut -d'"' -f4)
   echo -e "    ⚡ Linky TIC : ${_lt_cur#v}"
   if [[ -n "$_lt_new" && "${_lt_new#v}" != "${_lt_cur#v}" ]]; then
-    echo -e "    ⬆️  Mise à jour disponible : ${_lt_new#v} (tapez : update)"
+    echo -e "    ⬆️  ${_lt_m[0]} ${_lt_new#v} (${_lt_m[1]} update)"
   else
-    echo -e "    ✅ Linky TIC est à jour"
+    echo -e "    ✅ ${_lt_m[2]}"
   fi
-  echo -e "    🔧 Réglages : onglet Configuration de l'interface (http://$(hostname -I | awk '{print $1}'):8099)"
+  echo -e "    🔧 ${_lt_m[3]} (http://$(hostname -I | awk '{print $1}'):8099)"
   echo
-  unset _lt_cur _lt_new
+  unset _lt_cur _lt_new _lt_m
 fi
 EOF
-msg_ok "Added Version Info to Login Banner"
+msg_ok "$(_lt_t "Added Version Info to Login Banner" "Version ajoutée au message de connexion" "Versionsinfo zur Anmeldemeldung hinzugefügt" "Versión añadida al mensaje de inicio de sesión" "Версия добавлена в приветствие при входе" "تمت إضافة معلومات الإصدار إلى رسالة تسجيل الدخول")"
 
 motd_ssh
 customize

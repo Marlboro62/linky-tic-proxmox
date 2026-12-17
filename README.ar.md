@@ -74,6 +74,8 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/Marlboro62/linky-tic-pro
 
 > ⚠️ الواجهة **دون كلمة مرور** (في Home Assistant OS، يحمي Home Assistant اللوحة): أبقِ الحاوية على شبكتك المحلية.
 
+**لغة الرسائل**: يتحدث السكربت الفرنسية أو الإنجليزية أو الألمانية أو الإسبانية أو الروسية أو العربية حسب لغة واجهة Proxmox (Datacenter › Options › Language)، وإلا فحسب لغة الصدفة، وإلا فحسب تخطيط لوحة المفاتيح؛ والإنجليزية افتراضيًا. لفرضها: `LINKY_TIC_LANG=ar` قبل الأمر (`fr`، `en`، `de`، `es`، `ru`، `ar`). تبقى رسائل محرّك community-scripts بالإنجليزية.
+
 ## الإعداد
 
 يُضبط مصدر ZLinky وHome Assistant في تبويب **Configuration** في الواجهة. أما خيارات Linky TIC الأخرى (الكيانات مع مصدر Home Assistant، و`nb_jours` و`rte_tempo` و`signaux` و`rte_ecowatt_cle`…) ففي **`/data/options.json`**، بالأسماء نفسها كما في الإضافة.

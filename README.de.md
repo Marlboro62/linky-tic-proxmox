@@ -64,6 +64,8 @@ Die Schaltflächen **Tester le broker** (wartet auf eine ZLinky-Nachricht) und *
 
 > ⚠️ Die Oberfläche hat **kein Passwort** (in Home Assistant OS schützt Home Assistant das Panel): den Container im lokalen Netz belassen.
 
+**Sprache der Meldungen**: Das Skript spricht Französisch, Englisch, Deutsch, Spanisch, Russisch oder Arabisch, je nach Sprache der Proxmox-Oberfläche (Datacenter › Optionen › Sprache), sonst nach der Shell-Locale, sonst nach dem Tastaturlayout; standardmäßig Englisch. Erzwingen: `LINKY_TIC_LANG=de` vor dem Befehl (`fr`, `en`, `de`, `es`, `ru`, `ar`). Die Meldungen der community-scripts-Engine bleiben auf Englisch.
+
 ## Konfiguration
 
 ZLinky-Quelle und Home Assistant werden im Reiter **Configuration** der Oberfläche eingestellt. Die übrigen Optionen von Linky TIC (Entitäten bei Home-Assistant-Quelle, `nb_jours`, `rte_tempo`, `signaux`, `rte_ecowatt_cle`…) stehen in **`/data/options.json`**, mit denselben Namen wie im Add-on.
