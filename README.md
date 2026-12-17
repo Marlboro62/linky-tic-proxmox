@@ -32,7 +32,7 @@
 
 # Linky TIC — Script d'installation Proxmox (LXC)
 
-[![Version du script](https://img.shields.io/badge/script-0.1.0-brightgreen.svg)](CHANGELOG.md)
+[![Version du script](https://img.shields.io/badge/script-0.1.1-brightgreen.svg)](CHANGELOG.md)
 [![Licence](https://img.shields.io/badge/licence-usage%20personnel-lightgrey.svg)](LICENSE)
 [![Démo en ligne](https://img.shields.io/badge/d%C3%A9mo-en%20ligne-4ade80.svg)](https://marlboro62.github.io/linky-tic-addon/demo/)
 
@@ -52,7 +52,7 @@ Dans le **shell de l'hôte Proxmox** (pas dans un conteneur) :
 bash -c "$(curl -fsSL https://raw.githubusercontent.com/Marlboro62/linky-tic-proxmox/main/ct/linkytic.sh)"
 ```
 
-L'installation ne pose **aucune question**. Il crée un conteneur **Debian 13** non privilégié (1 cœur, 1 Go de RAM, 4 Go de disque), puis y installe PostgreSQL 17, Python 3.12 (uv), la **dernière version publiée de Linky TIC** et son service. Le moteur est celui des [community-scripts](https://community-scripts.org/) : vous retrouvez le choix *Default* / *Advanced* (identifiant, stockage, réseau…).
+L'installation ne pose **aucune question**, sur un Proxmox classique (amd64) comme sur un Proxmox ARM64 (Pimox, Raspberry Pi…). Il crée un conteneur **Debian 13** non privilégié (1 cœur, 1 Go de RAM, 4 Go de disque), puis y installe PostgreSQL 17, Python 3.12 (uv), la **dernière version publiée de Linky TIC** et son service. Le moteur est celui des [community-scripts](https://community-scripts.org/) : vous retrouvez le choix *Default* / *Advanced* (identifiant, stockage, réseau…).
 
 À la fin, ouvrez **`http://<IP du conteneur>:8099`** : l'onglet **⚙️ Configuration** s'ouvre et demande :
 1. **où lire le ZLinky** : **Zigbee2MQTT** (le broker où il publie, par exemple `192.168.1.9`, son port, le topic `zigbee2mqtt/Lixee` et, s'il en faut, l'utilisateur et le mot de passe), ou les **entités de Home Assistant** ;
@@ -62,7 +62,7 @@ Les boutons **Tester le broker** (attend un message du ZLinky) et **Tester Home 
 
 > ⚠️ L'interface n'a **pas de mot de passe** (dans Home Assistant OS, c'est Home Assistant qui protège le panneau) : gardez le conteneur sur votre réseau local.
 
-**Langue des messages** : le script parle français, anglais, allemand, espagnol, russe ou arabe selon la langue de l'interface Proxmox (Datacenter › Options › Langue), sinon la langue du shell, sinon la disposition du clavier ; anglais par défaut. Pour l'imposer : `LINKY_TIC_LANG=fr` devant la commande (`fr`, `en`, `de`, `es`, `ru`, `ar`). Les messages du moteur community-scripts restent en anglais.
+**Langue des messages** : le script parle français, anglais, allemand, espagnol, russe ou arabe selon la langue de l'interface Proxmox (Datacenter › Options › Langue), sinon la langue du shell, sinon la disposition du clavier, sinon le fuseau horaire (`Europe/Paris` → français) ; anglais par défaut. Pour l'imposer : `LINKY_TIC_LANG=fr` devant la commande (`fr`, `en`, `de`, `es`, `ru`, `ar`). Les messages du moteur community-scripts restent en anglais.
 
 ## Configuration
 

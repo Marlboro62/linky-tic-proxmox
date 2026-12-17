@@ -16,7 +16,7 @@ var_disk="${var_disk:-4}"
 var_os="${var_os:-debian}"
 var_version="${var_version:-13}"
 var_unprivileged="${var_unprivileged:-1}"
-#var_arm64="${var_arm64:-no}" # unset = ask the user; set yes/no only when verified
+var_arm64="${var_arm64:-yes}" # verified on Pimox (PVE 9.0, Debian 13 arm64)
 
 # DNS of the container, written in its Proxmox configuration: Proxmox rewrites /etc/resolv.conf at every start.
 # Without it the container inherits the host's DNS; if that one does not answer from the container (127.0.0.1, a
@@ -50,7 +50,8 @@ unset -f _lt_dns_ok
 # Language of this script's own messages (the engine's stay in English): fr, en, de, es, ru or ar.
 # LINKY_TIC_LANG="…" overrides it; otherwise, in order: the language chosen at install (/root/.linky-tic-lang, inside
 # the container for `update`), the Proxmox web UI language (/etc/pve/datacenter.cfg), the shell locale when it is not
-# English, the Proxmox keyboard layout. English when nothing matches. Exported: the install script reads it.
+# English, the Proxmox keyboard layout, the time zone (Europe/Paris → fr…). English when nothing matches. Exported:
+# the install script reads it.
 _lt_lang() {
   local l n=0
   for l in "${LINKY_TIC_LANG:-}" "$(cat /root/.linky-tic-lang 2>/dev/null)" \
@@ -63,7 +64,19 @@ _lt_lang() {
     en*) ((n <= 3)) && echo en && return ;; # an English locale or keyboard is often only the default
     esac
   done
-  echo en
+  case "$( (timedatectl show -p Timezone --value || cat /etc/timezone || readlink /etc/localtime) 2>/dev/null | head -n 1)" in
+  *Europe/Paris | *Europe/Monaco | *Europe/Brussels | *Europe/Luxembourg | *Indian/Reunion | *Indian/Mayotte | \
+    *America/Martinique | *America/Guadeloupe | *America/Cayenne | *America/Miquelon | *Pacific/Noumea | *Pacific/Tahiti) echo fr ;;
+  *Europe/Berlin | *Europe/Vienna | *Europe/Zurich | *Europe/Busingen | *Europe/Vaduz) echo de ;;
+  *Europe/Madrid | *Atlantic/Canary | *Africa/Ceuta | *America/Mexico_City | *America/Bogota | *America/Lima | \
+    *America/Santiago | *America/Caracas | *America/Montevideo | *America/Argentina/*) echo es ;;
+  *Europe/Moscow | *Europe/Kaliningrad | *Europe/Samara | *Europe/Volgograd | *Europe/Minsk | *Asia/Yekaterinburg | \
+    *Asia/Omsk | *Asia/Novosibirsk | *Asia/Krasnoyarsk | *Asia/Irkutsk | *Asia/Yakutsk | *Asia/Vladivostok) echo ru ;;
+  *Asia/Riyadh | *Asia/Dubai | *Asia/Qatar | *Asia/Kuwait | *Asia/Bahrain | *Asia/Muscat | *Asia/Aden | *Asia/Baghdad | \
+    *Asia/Amman | *Asia/Beirut | *Asia/Damascus | *Africa/Cairo | *Africa/Algiers | *Africa/Casablanca | *Africa/Tunis | \
+    *Africa/Tripoli | *Africa/Khartoum) echo ar ;;
+  *) echo en ;;
+  esac
 }
 LINKY_TIC_LANG="$(_lt_lang)"
 export LINKY_TIC_LANG

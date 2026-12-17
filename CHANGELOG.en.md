@@ -2,6 +2,11 @@
 
 🇫🇷 [Français](CHANGELOG.md) · 🇬🇧 **English** · 🇩🇪 [Deutsch](CHANGELOG.de.md) · 🇪🇸 [Español](CHANGELOG.es.md) · 🇷🇺 [Русский](CHANGELOG.ru.md) · 🇸🇦 [العربية](CHANGELOG.ar.md)
 
+## 0.1.1
+
+- **ARM64 verified** (Pimox, PVE 9.0, Debian 13 arm64): the script no longer asks "This script has not been verified on arm64". The engine's "ARM64 SUPPORT" window still shows.
+- **Message language**: the host's time zone is the last hint (`Europe/Paris` → French) when neither Proxmox, the shell nor the keyboard gives a language, as on a Pimox installed on top of Debian.
+
 ## 0.1.0
 
 - **Container DNS set in its Proxmox configuration**: the first server that actually resolves `github.com` among the host's DNS (a local AdGuard or Pi-hole stays in use) then your router, with `1.1.1.1` as a fallback. Without it the container took the host's DNS at every start: if that one did not answer from the container, no name resolved any more after a reboot, even when the install had worked. `var_ns="…"` picks another DNS, `var_ns=""` keeps the host's. For a container already installed: see "Troubleshooting" in the README.

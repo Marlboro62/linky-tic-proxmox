@@ -32,7 +32,7 @@
 
 # Linky TIC — скрипт установки для Proxmox (LXC)
 
-[![Версия скрипта](https://img.shields.io/badge/%D1%81%D0%BA%D1%80%D0%B8%D0%BF%D1%82-0.1.0-brightgreen.svg)](CHANGELOG.ru.md)
+[![Версия скрипта](https://img.shields.io/badge/%D1%81%D0%BA%D1%80%D0%B8%D0%BF%D1%82-0.1.1-brightgreen.svg)](CHANGELOG.ru.md)
 [![Лицензия](https://img.shields.io/badge/%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F-%D0%BB%D0%B8%D1%87%D0%BD%D0%BE%D0%B5%20%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5-lightgrey.svg)](LICENSE)
 [![Онлайн-демо](https://img.shields.io/badge/%D0%B4%D0%B5%D0%BC%D0%BE-%D0%BE%D0%BD%D0%BB%D0%B0%D0%B9%D0%BD-4ade80.svg)](https://marlboro62.github.io/linky-tic-addon/demo/)
 
@@ -64,7 +64,7 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/Marlboro62/linky-tic-pro
 
 > ⚠️ У интерфейса **нет пароля** (в Home Assistant OS панель защищает Home Assistant): держите контейнер в локальной сети.
 
-**Язык сообщений**: скрипт говорит по-французски, по-английски, по-немецки, по-испански, по-русски или по-арабски в зависимости от языка интерфейса Proxmox (Datacenter › Параметры › Язык), иначе — от локали оболочки, иначе — от раскладки клавиатуры; по умолчанию английский. Чтобы задать язык: `LINKY_TIC_LANG=ru` перед командой (`fr`, `en`, `de`, `es`, `ru`, `ar`). Сообщения движка community-scripts остаются на английском.
+**Язык сообщений**: скрипт говорит по-французски, по-английски, по-немецки, по-испански, по-русски или по-арабски в зависимости от языка интерфейса Proxmox (Datacenter › Параметры › Язык), иначе — от локали оболочки, иначе — от раскладки клавиатуры, иначе — от часового пояса (`Europe/Moscow` → русский); по умолчанию английский. Чтобы задать язык: `LINKY_TIC_LANG=ru` перед командой (`fr`, `en`, `de`, `es`, `ru`, `ar`). Сообщения движка community-scripts остаются на английском.
 
 ## Настройка
 

@@ -36,7 +36,7 @@
 
 # Linky TIC — سكربت التثبيت على Proxmox (LXC)
 
-[![إصدار السكربت](https://img.shields.io/badge/%D8%A7%D9%84%D8%B3%D9%83%D8%B1%D8%A8%D8%AA-0.1.0-brightgreen.svg)](CHANGELOG.ar.md)
+[![إصدار السكربت](https://img.shields.io/badge/%D8%A7%D9%84%D8%B3%D9%83%D8%B1%D8%A8%D8%AA-0.1.1-brightgreen.svg)](CHANGELOG.ar.md)
 [![الترخيص](https://img.shields.io/badge/%D8%A7%D9%84%D8%AA%D8%B1%D8%AE%D9%8A%D8%B5-%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85%20%D8%B4%D8%AE%D8%B5%D9%8A-lightgrey.svg)](LICENSE)
 [![عرض تجريبي](https://img.shields.io/badge/%D8%B9%D8%B1%D8%B6-%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A-4ade80.svg)](https://marlboro62.github.io/linky-tic-addon/demo/)
 
@@ -74,7 +74,7 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/Marlboro62/linky-tic-pro
 
 > ⚠️ الواجهة **دون كلمة مرور** (في Home Assistant OS، يحمي Home Assistant اللوحة): أبقِ الحاوية على شبكتك المحلية.
 
-**لغة الرسائل**: يتحدث السكربت الفرنسية أو الإنجليزية أو الألمانية أو الإسبانية أو الروسية أو العربية حسب لغة واجهة Proxmox (Datacenter › Options › Language)، وإلا فحسب لغة الصدفة، وإلا فحسب تخطيط لوحة المفاتيح؛ والإنجليزية افتراضيًا. لفرضها: `LINKY_TIC_LANG=ar` قبل الأمر (`fr`، `en`، `de`، `es`، `ru`، `ar`). تبقى رسائل محرّك community-scripts بالإنجليزية.
+**لغة الرسائل**: يتحدث السكربت الفرنسية أو الإنجليزية أو الألمانية أو الإسبانية أو الروسية أو العربية حسب لغة واجهة Proxmox (Datacenter › Options › Language)، وإلا فحسب لغة الصدفة، وإلا فحسب تخطيط لوحة المفاتيح، وإلا فحسب المنطقة الزمنية (`Asia/Riyadh` ← العربية)؛ والإنجليزية افتراضيًا. لفرضها: `LINKY_TIC_LANG=ar` قبل الأمر (`fr`، `en`، `de`، `es`، `ru`، `ar`). تبقى رسائل محرّك community-scripts بالإنجليزية.
 
 ## الإعداد
 

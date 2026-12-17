@@ -32,7 +32,7 @@
 
 # Linky TIC — Script de instalación para Proxmox (LXC)
 
-[![Versión del script](https://img.shields.io/badge/script-0.1.0-brightgreen.svg)](CHANGELOG.es.md)
+[![Versión del script](https://img.shields.io/badge/script-0.1.1-brightgreen.svg)](CHANGELOG.es.md)
 [![Licencia](https://img.shields.io/badge/licencia-uso%20personal-lightgrey.svg)](LICENSE)
 [![Demo en línea](https://img.shields.io/badge/demo-en%20l%C3%ADnea-4ade80.svg)](https://marlboro62.github.io/linky-tic-addon/demo/)
 
@@ -64,7 +64,7 @@ Los botones **Tester le broker** (espera un mensaje del ZLinky) y **Tester Home 
 
 > ⚠️ La interfaz **no tiene contraseña** (en Home Assistant OS, es Home Assistant quien protege el panel): mantén el contenedor en tu red local.
 
-**Idioma de los mensajes**: el script habla francés, inglés, alemán, español, ruso o árabe según el idioma de la interfaz de Proxmox (Datacenter › Opciones › Idioma), si no el locale del shell, si no la distribución del teclado; inglés por defecto. Para forzarlo: `LINKY_TIC_LANG=es` delante del comando (`fr`, `en`, `de`, `es`, `ru`, `ar`). Los mensajes del motor community-scripts siguen en inglés.
+**Idioma de los mensajes**: el script habla francés, inglés, alemán, español, ruso o árabe según el idioma de la interfaz de Proxmox (Datacenter › Opciones › Idioma), si no el locale del shell, si no la distribución del teclado, si no la zona horaria (`Europe/Madrid` → español); inglés por defecto. Para forzarlo: `LINKY_TIC_LANG=es` delante del comando (`fr`, `en`, `de`, `es`, `ru`, `ar`). Los mensajes del motor community-scripts siguen en inglés.
 
 ## Configuración
 
