@@ -32,7 +32,7 @@
 
 # Linky TIC — Script de instalación para Proxmox (LXC)
 
-[![Versión del script](https://img.shields.io/badge/script-0.1.1-brightgreen.svg)](CHANGELOG.es.md)
+[![Versión del script](https://img.shields.io/badge/script-0.1.2-brightgreen.svg)](CHANGELOG.es.md)
 [![Licencia](https://img.shields.io/badge/licencia-uso%20personal-lightgrey.svg)](LICENSE)
 [![Demo en línea](https://img.shields.io/badge/demo-en%20l%C3%ADnea-4ade80.svg)](https://marlboro62.github.io/linky-tic-addon/demo/)
 
@@ -120,6 +120,15 @@ pct reboot ID
 ```
 
 O en la interfaz de Proxmox: contenedor › **DNS** › **Servidor DNS**. Para elegir tú el DNS al instalar: `var_ns="…"` delante del comando; `var_ns=""` conserva el del host.
+
+## Guardar la base en un NAS (CIFS o NFS)
+
+No hay que montar nada en el host: Linky TIC (0.9.11 o posterior) se conecta directamente. En la pestaña **État**, tarjeta «Sauvegarder la base», añade un destino y pulsa **Tester**:
+
+- **CIFS / SMB** : `\\192.168.1.22\Partage\linky_tic`, con usuario y contraseña
+- **NFS** : `192.168.1.22:/volume1/Partage/linky_tic` (el servidor debe autorizar la dirección IP del contenedor en lectura y escritura)
+
+NFS necesita el paquete `libnfs14`: se instala con el contenedor, y `update` lo añade en uno existente.
 
 ## Comandos útiles
 

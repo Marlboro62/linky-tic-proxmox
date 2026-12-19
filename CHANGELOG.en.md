@@ -2,6 +2,10 @@
 
 🇫🇷 [Français](CHANGELOG.md) · 🇬🇧 **English** · 🇩🇪 [Deutsch](CHANGELOG.de.md) · 🇪🇸 [Español](CHANGELOG.es.md) · 🇷🇺 [Русский](CHANGELOG.ru.md) · 🇸🇦 [العربية](CHANGELOG.ar.md)
 
+## 0.1.2
+
+- **Backup to a NAS over NFS**: the `libnfs14` package is installed with the container, and added by `update` on an existing one. The README explains how to back up the database over CIFS or NFS with Linky TIC 0.9.11.
+
 ## 0.1.1
 
 - **ARM64 verified** (Pimox, PVE 9.0, Debian 13 arm64): the script no longer asks "This script has not been verified on arm64". The engine's "ARM64 SUPPORT" window still shows.

@@ -25,7 +25,7 @@ _lt_t() {
 }
 
 msg_info "$(_lt_t "Installing Dependencies" "Installation des dépendances" "Abhängigkeiten werden installiert" "Instalando dependencias" "Установка зависимостей" "تثبيت الاعتماديات")"
-$STD apt install -y git
+$STD apt install -y git libnfs14 # libnfs14 : copie de la base sur un partage NFS
 msg_ok "$(_lt_t "Installed Dependencies" "Dépendances installées" "Abhängigkeiten installiert" "Dependencias instaladas" "Зависимости установлены" "تم تثبيت الاعتماديات")"
 
 PG_VERSION="17" setup_postgresql

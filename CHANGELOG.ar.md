@@ -4,6 +4,10 @@
 
 <div dir="rtl">
 
+## 0.1.2
+
+- **نسخ إلى NAS عبر NFS**: تُثبَّت الحزمة `libnfs14` مع الحاوية، ويضيفها الأمر `update` إلى حاوية موجودة. يشرح README كيفية نسخ قاعدة البيانات عبر CIFS أو NFS مع Linky TIC 0.9.11.
+
 ## 0.1.1
 
 - **تم التحقق من ARM64** (Pimox، PVE 9.0، Debian 13 arm64): لم يعد السكربت يسأل «This script has not been verified on arm64». تبقى نافذة «ARM64 SUPPORT» الخاصة بالمحرّك ظاهرة.

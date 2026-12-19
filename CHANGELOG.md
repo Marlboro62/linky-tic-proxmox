@@ -2,6 +2,10 @@
 
 🇫🇷 **Français** · 🇬🇧 [English](CHANGELOG.en.md) · 🇩🇪 [Deutsch](CHANGELOG.de.md) · 🇪🇸 [Español](CHANGELOG.es.md) · 🇷🇺 [Русский](CHANGELOG.ru.md) · 🇸🇦 [العربية](CHANGELOG.ar.md)
 
+## 0.1.2
+
+- **Sauvegarde sur un NAS en NFS** : le paquet `libnfs14` est installé avec le conteneur, et ajouté par `update` sur un conteneur existant. Le README explique comment sauvegarder la base en CIFS ou en NFS avec Linky TIC 0.9.11.
+
 ## 0.1.1
 
 - **ARM64 vérifié** (Pimox, PVE 9.0, Debian 13 arm64) : le script ne demande plus « This script has not been verified on arm64 ». La fenêtre « ARM64 SUPPORT » du moteur s'affiche toujours.

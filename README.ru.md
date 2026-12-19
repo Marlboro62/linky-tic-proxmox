@@ -32,7 +32,7 @@
 
 # Linky TIC — скрипт установки для Proxmox (LXC)
 
-[![Версия скрипта](https://img.shields.io/badge/%D1%81%D0%BA%D1%80%D0%B8%D0%BF%D1%82-0.1.1-brightgreen.svg)](CHANGELOG.ru.md)
+[![Версия скрипта](https://img.shields.io/badge/%D1%81%D0%BA%D1%80%D0%B8%D0%BF%D1%82-0.1.2-brightgreen.svg)](CHANGELOG.ru.md)
 [![Лицензия](https://img.shields.io/badge/%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F-%D0%BB%D0%B8%D1%87%D0%BD%D0%BE%D0%B5%20%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5-lightgrey.svg)](LICENSE)
 [![Онлайн-демо](https://img.shields.io/badge/%D0%B4%D0%B5%D0%BC%D0%BE-%D0%BE%D0%BD%D0%BB%D0%B0%D0%B9%D0%BD-4ade80.svg)](https://marlboro62.github.io/linky-tic-addon/demo/)
 
@@ -120,6 +120,15 @@ pct reboot ID
 ```
 
 Или в интерфейсе Proxmox: контейнер › **DNS** › **DNS-сервер**. Чтобы выбрать DNS самому при установке: `var_ns="…"` перед командой; `var_ns=""` оставляет DNS хоста.
+
+## Резервная копия базы на NAS (CIFS или NFS)
+
+На хосте ничего подключать не нужно: Linky TIC (0.9.11 или новее) подключается напрямую. На вкладке **État**, карточка «Sauvegarder la base», добавьте назначение и нажмите **Tester**:
+
+- **CIFS / SMB** : `\\192.168.1.22\Partage\linky_tic`, с пользователем и паролем
+- **NFS** : `192.168.1.22:/volume1/Partage/linky_tic` (сервер должен разрешать чтение и запись IP-адресу контейнера)
+
+Для NFS нужен пакет `libnfs14`: он устанавливается вместе с контейнером, а в существующий его добавляет `update`.
 
 ## Полезные команды
 

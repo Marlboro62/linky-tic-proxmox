@@ -36,7 +36,7 @@
 
 # Linky TIC — سكربت التثبيت على Proxmox (LXC)
 
-[![إصدار السكربت](https://img.shields.io/badge/%D8%A7%D9%84%D8%B3%D9%83%D8%B1%D8%A8%D8%AA-0.1.1-brightgreen.svg)](CHANGELOG.ar.md)
+[![إصدار السكربت](https://img.shields.io/badge/%D8%A7%D9%84%D8%B3%D9%83%D8%B1%D8%A8%D8%AA-0.1.2-brightgreen.svg)](CHANGELOG.ar.md)
 [![الترخيص](https://img.shields.io/badge/%D8%A7%D9%84%D8%AA%D8%B1%D8%AE%D9%8A%D8%B5-%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85%20%D8%B4%D8%AE%D8%B5%D9%8A-lightgrey.svg)](LICENSE)
 [![عرض تجريبي](https://img.shields.io/badge/%D8%B9%D8%B1%D8%B6-%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A-4ade80.svg)](https://marlboro62.github.io/linky-tic-addon/demo/)
 
@@ -142,6 +142,15 @@ pct reboot ID
 <div dir="rtl">
 
 أو في واجهة Proxmox: الحاوية › **DNS** › **خادم DNS**. لاختيار DNS بنفسك عند التثبيت: `var_ns="…"` قبل الأمر؛ و`var_ns=""` يُبقي DNS المضيف.
+
+## نسخ قاعدة البيانات إلى NAS (CIFS أو NFS)
+
+لا يلزم توصيل أي شيء على المضيف: يتصل Linky TIC ‏(0.9.11 أو أحدث) مباشرة. في علامة التبويب **État**، بطاقة «Sauvegarder la base»، أضف وجهة ثم اضغط **Tester**:
+
+- **CIFS / SMB** : `\\192.168.1.22\Partage\linky_tic`, مع مستخدم وكلمة مرور
+- **NFS** : `192.168.1.22:/volume1/Partage/linky_tic` (يجب أن يسمح الخادم لعنوان IP الخاص بالحاوية بالقراءة والكتابة)
+
+يتطلب NFS الحزمة `libnfs14`: تُثبَّت مع الحاوية، ويضيفها الأمر `update` إلى حاوية موجودة.
 
 ## أوامر مفيدة
 

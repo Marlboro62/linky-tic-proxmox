@@ -136,6 +136,8 @@ function update_script() {
     restore_backup
 
     msg_info "$(_lt_t "Updating Linky TIC" "Mise à jour de Linky TIC" "Linky TIC wird aktualisiert" "Actualizando Linky TIC" "Обновление Linky TIC" "تحديث Linky TIC")"
+    # Copie de la base sur un partage NFS (Linky TIC 0.9.11) : facultatif, la mise à jour continue sans
+    dpkg -s libnfs14 &>/dev/null || { apt-get update && apt-get install -y libnfs14; } &>/dev/null || true
     cd /opt/linky-tic
     $STD uv venv --python 3.12 /opt/linky-tic/.venv
     $STD uv pip install --python /opt/linky-tic/.venv/bin/python /opt/linky-tic/linky_tic/app
